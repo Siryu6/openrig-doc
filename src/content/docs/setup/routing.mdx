@@ -13,20 +13,20 @@ import limiter from '../../../assets/shots/routing-limiter.png';
 
 With a 2-in, 2-out interface there is nothing to set: the guitar goes into input 1 and outputs 1
 and 2 play the effects in stereo. An interface with more inputs and outputs gets them all, and
-the **Routing** page says what each one does:
+the **Routing & EQ** page says what each one does:
 
 - play a dry guitar, or the signal before the amp, on its own output, to reamp later or for the
   front of house;
 - feed a second instrument (a bass DI, a synth) into the chain;
 - send a different mix to the in-ear monitors.
 
-Open it from **⋮** → **Routing**. A line at the top sums it up, for instance *2 inputs and 4
+Open it from **⋮** → **Routing & EQ**. A line at the top sums it up, for instance *2 inputs and 4
 outputs. Effects on input 1, main mix on outputs 1, 2.* Changes are heard at once and kept; there
 is nothing to save. On a 480-pixel-high screen, scroll down to see the sends and returns of the
 preset. The back button at the top left, or a hold on the encoder, goes back to the page you
 opened it from.
 
-<Shot src={page} alt="The Routing page opened from the rack: the summary 2 inputs and 4 outputs, effects on input 1, main mix on outputs 1, 2; the Inputs card with Input 1 as effects input and its meters; the Outputs card with Out 1-2 on Main mix, Out 3 on Input 2 and Out 4 off" caption="⋮ → Routing: the summary line, then the inputs and outputs." />
+<Shot src={page} alt="The Routing page opened from the rack: the summary 2 inputs and 4 outputs, effects on input 1, main mix on outputs 1, 2; the Inputs card with Input 1 as effects input and its meters; the Outputs card with Out 1-2 on Main mix, Out 3 on Input 2 and Out 4 off" caption="⋮ → Routing & EQ: the summary line, then the inputs and outputs." />
 
 :::note[Before OpenRig 0.14.0]
 The page was in **Settings** → **Inputs and outputs** → **Routing**.
@@ -68,13 +68,14 @@ to the front of house. They are kept in `routing.json` on the data partition.
 ## Output EQ and limiter
 
 Each output or stereo pair has its own EQ and limiter. They fit the rig to the system it plays
-on, a PA, a pair of monitors or headphones, whatever the preset. Like the rest of the output,
+on, a PA, a pair of monitors or headphones, whatever the preset: this is the global EQ, there is
+no need to change your presets for a new room. Like the rest of the output,
 they are kept for the rig, not for a preset. Tap **EQ** or **LIMIT** on an output card to open
 them; **✕** closes the panel.
 
 ### EQ
 
-<Shot src={eq} alt="The EQ of outputs 1-2: a curve with the points LC, LS, 1, 2, HS and HC, mid 2 boosted around 1.5 kHz, the high cut at 10 kHz; under it the bands Low cut, Low, Mid 1, Mid 2, High, High cut, with Low selected and its Freq and Gain knobs" caption="The output EQ: drag a point on the curve, or pick a band and turn its knobs." />
+<Shot src={eq} alt="The EQ of outputs 1-2: the profiles Club PA (lit), Headphones and Studio monitors with Save and a pencil button; a curve with the points LC, LS, 1, 2, HS and HC, both cuts on and mid 1 cut at 400 Hz; under it the bands Low cut, Low, Mid 1, Mid 2, High, High cut, with Mid 1 selected and its Freq, Gain and Q knobs" caption="The output EQ with the Club PA profile recalled: drag a point on the curve, or pick a band and turn its knobs." />
 
 Six bands, from low to high:
 
@@ -90,6 +91,24 @@ Drag a point on the curve to move its band: left and right for the frequency, up
 the gain. Dragging a point turns its band and the EQ on. A double tap on a point turns its band
 on or off. **ON** turns the whole EQ on or off, and **FLAT** puts every band back to its default: flat, with both cuts off. The
 gains go from −12 to +12 dB. The EQ is off on a new output.
+
+### EQ profiles
+
+Save an EQ under a name, such as *Club PA*, *Headphones* or *Studio monitors*, and recall it
+in one tap when you change systems.
+
+- **Save** names the EQ of this output and keeps it as a profile. Saving under the name of an
+  existing profile updates that profile.
+- Tap a profile under **PROFILES** to recall it: its bands replace those of this output, and the
+  EQ turns on. The profile the output plays is lit. Once you change a band, it is no longer lit:
+  save again under the same name to keep the change.
+- The pencil lists the profiles: rename one with its pencil, delete one with its bin.
+
+Profiles are shared by every output: a profile saved on outputs 1-2 can be recalled on output 3.
+A profile holds the six bands only. The limiter stays as it is, as its ceiling depends on the
+device after the output. Recalling copies the bands, so renaming, changing or deleting a
+profile later does not change any output. Profiles are kept in `eq-profiles.json` on the data
+partition, and in [backups](../backup/) with the settings.
 
 ### Limiter
 
