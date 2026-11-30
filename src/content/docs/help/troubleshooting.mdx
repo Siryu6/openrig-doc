@@ -57,7 +57,7 @@ Without an interface, the audio server waits for one: plugging it in later works
 ## One output stays silent
 
 With a multi-channel interface or sound HAT, an output can stay silent while its meter on the
-[Routing](../../setup/routing/) page moves. The meter reads what OpenRig sends, so the sound is
+[Routing & EQ](../../setup/routing/) page moves. The meter reads what OpenRig sends, so the sound is
 lost after it. Over [SSH](../ssh/):
 
 1. `grep -E "Interface|Connected|connect" /var/log/messages` shows the ports the interface offers
