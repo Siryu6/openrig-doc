@@ -26,7 +26,7 @@ is nothing to save. On a 480-pixel-high screen, scroll down to see the sends and
 preset. The back button at the top left, or a hold on the encoder, goes back to the page you
 opened it from.
 
-<Shot src={page} alt="The Routing page opened from the rack: the summary 2 inputs and 4 outputs, effects on input 1, main mix on outputs 1, 2; the Inputs card with Input 1 as effects input and its meters; the Outputs card with Out 1-2 on Main mix, Out 3 on Input 2 and Out 4 off" caption="⋮ → Routing & EQ: the summary line, then the inputs and outputs." />
+<Shot src={page} alt="The Routing & EQ page opened from the rack: the summary 2 inputs and 4 outputs, effects on input 1, main mix on outputs 1, 2; the Inputs card with Input 1 as effects input and its meters; the Outputs card with Out 1-2 on Main mix, Out 3 on Input 2 and Out 4 off" caption="⋮ → Routing & EQ: the summary line, then the inputs and outputs." />
 
 :::note[Before OpenRig 0.14.0]
 The page was in **Settings** → **Inputs and outputs** → **Routing**.
@@ -34,7 +34,7 @@ The page was in **Settings** → **Inputs and outputs** → **Routing**.
 
 ## Inputs
 
-<Shot src={outputs} alt="The Routing page with 4 inputs and 4 outputs: outputs 1-2 play the main mix, output 3 plays Send 1 at -3 dB, output 4 plays Input 2" caption="A 4-in, 4-out interface: the main mix on 1 and 2, the signal before the amp on 3, the bass DI as it comes in on 4." />
+<Shot src={outputs} alt="The Routing & EQ page with 4 inputs and 4 outputs: outputs 1-2 play the main mix, output 3 plays Send 1 at -3 dB, output 4 plays Input 2" caption="A 4-in, 4-out interface: the main mix on 1 and 2, the signal before the amp on 3, the bass DI as it comes in on 4." />
 
 **Effects input** chooses the input that goes through the effects and the tuner, input 1 by
 default. Each input has its own meter. The other inputs are not processed, but they can be played
@@ -97,7 +97,7 @@ gains go from −12 to +12 dB. The EQ is off on a new output.
 Save an EQ under a name, such as *Club PA*, *Headphones* or *Studio monitors*, and recall it
 in one tap when you change systems.
 
-- **Save** names the EQ of this output and keeps it as a profile. Saving under the name of an
+- **SAVE** names the EQ of this output and keeps it as a profile. Saving under the name of an
   existing profile updates that profile.
 - Tap a profile under **PROFILES** to recall it: its bands replace those of this output, and the
   EQ turns on. The profile the output plays is lit. Once you change a band, it is no longer lit:
@@ -146,7 +146,7 @@ The rack shows them as small jack plates named after their send or input: **Send
 [scenes](../../using/live/), like any block: a bypassed send stops sending, a bypassed return
 lets the signal through. Changes are ramped, so they never click.
 
-<Shot src={blocks} alt="The Sends and returns card of the Routing page: Send 1 after Pedal, Return Input 2 at the start of branch B of the A/B split" caption="The Routing page lists the send and return blocks of the preset, to see what feeds each send." />
+<Shot src={blocks} alt="The Sends and returns card of the Routing & EQ page: Send 1 after Pedal, Return Input 2 at the start of branch B of the A/B split" caption="The Routing & EQ page lists the send and return blocks of the preset, to see what feeds each send." />
 
 A send placed in a branch of an A/B split is only heard while that branch is selected. During a
 preset change, the sends crossfade with the rest of the sound.
