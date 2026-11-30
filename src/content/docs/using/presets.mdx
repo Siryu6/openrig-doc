@@ -24,7 +24,8 @@ The **Presets** page lists your presets. Tap one to load it; the one playing is 
 
 <Shot src={presets} alt="The Presets page with five presets, Thrash loaded" caption="Presets: Save writes over the current preset, Save as new keeps it and makes a copy." />
 
-- **Save** writes the current chain into the current preset.
+- **Save** writes the current chain into the current preset, as you hear it. It is greyed when
+  nothing changed since the preset was loaded or saved, and amber when something did.
 - **Save as new** asks for a name on the on-screen keyboard and makes a new preset.
 - The bin deletes a preset, after asking.
 - The share icon, next to **Save**, opens the **Rigs** panel to export the preset as a rig or
@@ -47,10 +48,19 @@ A preset has 8 scenes. A scene remembers, for every block, whether it is on and 
 and for every split its A/B side, mix and pans. It does not add or remove blocks: the chain is
 the same in every scene of the preset.
 
-- The current scene is always being edited: what you change in the rack stays with the scene
-  where you changed it.
-- Selecting an empty scene copies the current one into it. Build the verse, switch to scene 2,
-  turn the drive on: that is the chorus.
+- What a stomp or a tweak does when you leave the scene is up to you, in **Settings** →
+  **Scenes** → **Scene edits**:
+  - **Keep** (the default): it stays with the scene where you made it, until the preset is
+    loaded again.
+  - **Discard**: it is dropped, and every scene comes back as saved. Stomp the delay on for one
+    solo, go to the next scene, and the solo scene will sound as saved next time. Selecting the
+    scene you are on also brings it back as saved.
+- Selecting an empty scene copies what you hear into it, stomps included. Build the verse,
+  switch to scene 2, turn the drive on: that is the chorus.
+- Saving the preset stores the scene you are on as you hear it.
+- A small amber dot next to the scene name on the Live page says that the scene you hear is not
+  the one saved. Playing another scene is not a change, so the dot and the **Save** button
+  only light up for real edits.
 - A scene change only sends the differences to the audio, without rebuilding the chain, so
   delays and reverbs keep ringing across it.
 
