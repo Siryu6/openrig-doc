@@ -52,6 +52,7 @@ export default defineConfig({
 						{ label: 'TONE3000', slug: 'using/tone3000' },
 						{ label: 'Presets, scenes and setlists', slug: 'using/presets' },
 						{ label: 'Sharing rigs', slug: 'using/rigs', badge: { text: 'New', variant: 'tip' } },
+						{ label: 'Your board on openrig.eu', slug: 'using/hardware', badge: { text: 'New', variant: 'tip' } },
 						{ label: 'Live page and footswitches', slug: 'using/live' },
 						{ label: 'Tuner and looper', slug: 'using/tuner-looper' },
 						{ label: 'MIDI', slug: 'using/midi' },

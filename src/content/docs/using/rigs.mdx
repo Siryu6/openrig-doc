@@ -6,7 +6,6 @@ description: Export a preset as a rig, install other players' rigs, and share th
 import Shot from '../../../components/Shot.astro';
 import browse from '../../../assets/shots/rigs-online-browse.png';
 import detail from '../../../assets/shots/rigs-online-detail.png';
-import link from '../../../assets/shots/rigs-online-link.png';
 import publish from '../../../assets/shots/rigs-online-publish.png';
 import newVersion from '../../../assets/shots/rigs-online-new-version.png';
 
@@ -98,7 +97,9 @@ the chain as the rack does, with its scenes and the list of what it needs.
     (300 characters), in the site's settings.
   - **Show your build** as **boards**: a photo of your pedalboard with a name and a caption, up
     to 12 per account, listed on your profile. Photos are resized and their location and camera
-    data removed. Signed-in visitors can **report** a board to the moderators.
+    data removed. Signed-in visitors can **report** a board to the moderators. Name its parts
+    from the community hardware list, or let the pedalboard fill them in: see
+    [Your board on openrig.eu](../hardware/).
   - **Publish** your own: upload an `.openrig` file exported from your pedalboard, with a
     description, tags and later versions. A rig with items only your pedalboard has (see
     [Export](#export)) cannot be published.
@@ -132,21 +133,27 @@ No account is needed to browse and install.
 
 ### Link your account
 
-Linking lets the pedalboard use your favourites and publish in your name. It never sees your
+Linking lets the pedalboard use your favourites, publish in your name and
+[update your board](../hardware/#update-my-board-from-the-pedalboard). It never sees your
 email address or anything you type on the site.
 
-1. On the **openrig.eu** tab, tap **Link**, then **Link this pedalboard**.
-2. The pedalboard shows a QR code, a short code and `openrig.eu/link`. Scan the code with your
-   phone, or open the address on any device, sign in and enter the code.
-3. Approve the pedalboard on the site. A few seconds later the pedalboard says
-   **Linked to openrig.eu as @you**, and the **Link** button becomes your account button
-   (**✓ @you**).
+The account lives in **Settings**, in the **openrig.eu** card, just above TONE3000 Connect.
+The **Link** button of the openrig.eu tab takes you there.
 
-<Shot src={link} alt="The Link this pedalboard dialog: a QR code, openrig.eu/link, the code CDD8-6M45, Waiting for approval and a Cancel button" caption="Linking: scan the QR code, or enter the code at openrig.eu/link." />
+1. In **Settings → openrig.eu**, tap **Link**.
+2. The card shows a QR code, a short code and `openrig.eu/link`. Scan the QR code with your
+   phone: the site asks you to sign in (or to create your account) if needed, then to approve
+   the pedalboard. Or open the address on any device, sign in and enter the code.
+3. Approve the pedalboard. A few seconds later the pedalboard says
+   **Linked to openrig.eu as @you**; the card shows **Signed in as @you**, and the tab's
+   **Link** button becomes your account button (**✓ @you**).
 
-The code expires after a few minutes; **Cancel** stops waiting. To unlink, open the account
-button (**✓ @you**) and tap **Unlink**: the pedalboard forgets its key and the site revokes it.
-Unlinking it from the site's settings works too: the pedalboard notices on its next call.
+Linking also creates [your board](../hardware/) on the site and fills in the hardware the
+pedalboard finds.
+
+The code expires after a few minutes; **Cancel** stops waiting. To unlink, tap **Unlink** in
+the card, then **Unlink** again to confirm: the pedalboard forgets its key and the site revokes
+it. Unlinking it from the site's settings works too: the pedalboard notices on its next call.
 
 ### Favourites
 

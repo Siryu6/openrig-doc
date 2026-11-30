@@ -1,0 +1,95 @@
+---
+title: Your board on openrig.eu
+description: Show the pedalboard you built on openrig.eu, name its parts from the community hardware list, and let the pedalboard fill in what it finds itself.
+---
+
+On [openrig.eu](https://openrig.eu), your profile can show the pedalboard you built: a few
+photos, a name, a caption and its **hardware**, the parts it is made of. Every part comes from
+the **community hardware list**, [openrig.eu/hardware](https://openrig.eu/hardware), so the
+same sound card or screen has the same name on every board, and its page shows the boards
+that use it. Before buying a part, that list tells you who already plays with it.
+
+## Your board on the site
+
+The easiest way to get a board is to [link your pedalboard](../rigs/#link-your-account): the
+site creates one for you, named **&lt;you&gt;'s board**, and the pedalboard fills in the parts
+it finds (see below). Rename it, add photos and a caption, and complete the parts it cannot
+see in your board's settings on the site. You can also add a board by hand from your profile.
+
+In the board's **Hardware** section, pick each part from the list:
+
+| Part | What goes there |
+|---|---|
+| **Computer** | What runs OpenRig: a Raspberry Pi, a mini PC… |
+| **Audio interface** | The sound card your guitar goes into, USB or an audio HAT |
+| **Screen** | Optional: leave it empty if you play from the [web remote](../../setup/remote/) only |
+| **Footswitches**, **Knobs and encoders** | The switches and encoders you wired |
+| **MIDI and expression** | MIDI controllers and expression pedals plugged into the board |
+| **Power supply**, **Enclosure** | What powers it, the case or frame |
+| **Other** | Anything else worth knowing: a USB hub, LED rings, a fan… |
+
+Several of the same kind? Save, and another empty row shows up.
+
+### Naming a part that is not in the list
+
+Pick **Not in the list** and give its **maker** and **model** as they are printed on the box
+(`Behringer` and `UMC204HD`, not "my Behringer interface"). Leave the maker empty for a part
+you made yourself. The part joins the community list under that name, and others can pick it.
+
+Each save keeps the board as it was as a version, so you can change parts without losing the
+history.
+
+## The pedalboard fills in its parts
+
+A pedalboard running Linux (the OpenRig OS, or the app on a Linux computer) can fill in the
+parts it sees by itself: the computer model, the USB devices (sound card, MIDI controllers…),
+the sound cards and the screen.
+
+**When you link it**, there is nothing to do: right after the link, the pedalboard sends what
+it found to your new board. The **openrig.eu** card in **Settings** says how many parts the
+site recognised and where to see your board. If some devices are not in the community list
+yet, it says **N not named yet: name them on openrig.eu/settings/board** instead.
+
+**After that**, it stays in step on its own. Plug in a MIDI pedal, swap the sound card, or
+update OpenRig, and the pedalboard sends the new list a few seconds later: it waits until
+nothing has changed for about ten seconds, so a hub full of devices makes one report, not
+five. There is no button to press.
+
+The card shows the result of the last report and when it was sent. Without network, the card
+says **Not sent yet: trying again later**, and the pedalboard tries again quietly, a little
+later each time.
+
+### What is sent
+
+When you link the pedalboard, then each time its hardware changes or OpenRig is updated, and
+only to your own account:
+
+- an identifier per device: the USB vendor and product numbers (`1397:0508`), the computer
+  model (`Raspberry Pi 5 Model B`), the sound card names, the screen's maker and product codes;
+- the name the device gives itself (its USB product name, the screen's name), shown on your
+  board until the device has a proper name.
+
+No serial number, no file, no network address. Hubs are left out.
+
+The site matches these identifiers to the parts of the community list and puts them on your
+board (the parts you named by hand that a pedalboard cannot see, such as the power supply or
+the enclosure, stay).
+
+### Naming a device the site does not know
+
+A device the site has never seen shows on your board as the pedalboard read it, for example
+*Acme Stomp MIDI (usb 1234:beef)*. To give it a proper name, open your board's settings on the
+site ([openrig.eu/settings/board](https://openrig.eu/settings/board)) and use **Register
+hardware**: pick the part from the community list, or name it with its maker and model as
+[above](#naming-a-part-that-is-not-in-the-list). Every board with the same device then shows
+that name. Moderators name the ones left over too.
+
+The pedalboard remembers what it sent last, so it only offers the button again when the
+hardware really changed.
+
+## Your TONE3000 profile
+
+If your pedalboard is linked to both openrig.eu and [TONE3000](../tone3000/), the openrig.eu
+card in **Settings** shows **Show my TONE3000 profile**. Turn it on and your openrig.eu profile
+links to your TONE3000 page; turn it off to remove the link. You can also set it in the site's
+profile settings.
