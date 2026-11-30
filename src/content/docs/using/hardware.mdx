@@ -50,21 +50,19 @@ it found to your new board. The **openrig.eu** card in **Settings** says how man
 site recognised and where to see your board. If some devices are not in the community list
 yet, it says **N not named yet: name them on openrig.eu/settings/board** instead.
 
-**Later**, when you add or remove something:
+**After that**, it stays in step on its own. Plug in a MIDI pedal, swap the sound card, or
+update OpenRig, and the pedalboard sends the new list a few seconds later: it waits until
+nothing has changed for about ten seconds, so a hub full of devices makes one report, not
+five. There is no button to press.
 
-1. Open **Settings**, card **openrig.eu**.
-2. When the pedalboard finds hardware it has not sent yet, or no longer finds a part, the card
-   says what changed (for example **Behringer UMC204HD new, 1 gone**) and shows **Update my
-   board**. Nothing changed? No button.
-3. Tap **Update my board**. The card shows the result, as after the link.
-
-The pedalboard looks again every few seconds: plug in a MIDI pedal, and the button comes back.
-Changes are never sent until you tap the button.
+The card shows the result of the last report and when it was sent. Without network, the card
+says **Not sent yet: trying again later**, and the pedalboard tries again quietly, a little
+later each time.
 
 ### What is sent
 
-Once when you link the pedalboard, then each time you tap **Update my board**, and only to
-your own account:
+When you link the pedalboard, then each time its hardware changes or OpenRig is updated, and
+only to your own account:
 
 - an identifier per device: the USB vendor and product numbers (`1397:0508`), the computer
   model (`Raspberry Pi 5 Model B`), the sound card names, the screen's maker and product codes;
