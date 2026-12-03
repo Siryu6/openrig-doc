@@ -99,6 +99,20 @@ Zen). On a Celeron or Pentium without it, such as a J4125 or N4020, it stops rig
 loader. Check with `grep -o avx2 /proc/cpuinfo` from any Linux on that PC: see
 [What you need](../../getting-started/hardware/#x86_64-mini-pc).
 
+## Low resolution and a slow screen on an Intel PC
+
+Up to 0.22, the x86_64 image did not drive the graphics of most Intel PCs (HD Graphics, UHD,
+Iris). OpenRig still starts, but on the picture the firmware left: often a low resolution, and
+the screen drawn by the processor, which makes the UI slow and takes time from the audio.
+
+Check it from SSH with `pedalboard-report`. In its Display section, the line
+`display: fallback (simpledrm), no driver for this GPU` means no driver took the graphics chip,
+and the `gpu` line shows which chip it is and which driver, if any, is bound to it.
+
+The next system update brings the Intel driver: install it from **⋮** → [**Updates**](../../setup/updates/). If the
+report still shows the fallback after it, [open an issue](https://github.com/Siryu6/OpenRig/issues)
+with the report attached.
+
 ## A plugin does not show in Add effect
 
 The plugin may need a host feature OpenRig does not provide yet, or be built for another
