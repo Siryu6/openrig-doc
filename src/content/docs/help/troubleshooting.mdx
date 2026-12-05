@@ -90,7 +90,9 @@ another preset. `grep -E "ERROR|WARN" /var/log/messages` shows what happened; se
 ## The tone sounds wrong with a capture
 
 Neural captures are trained at 48 kHz. Check that `sample_rate=48000` in `pedalboard.txt`.
-Try **Normalize** on the block, and set **Input** so the capture is driven as intended.
+Turn **Normalize** and **Calibrate** on in the block, set your interface's level in
+**Settings → Audio interface** (see [Audio interface](../../setup/settings/#audio-interface)),
+then adjust **Input** to taste.
 
 ## The mini PC does not start the image
 

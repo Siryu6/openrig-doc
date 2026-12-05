@@ -28,7 +28,8 @@ the NAM LV2 plugin, natively: the model is part of the chain and saved in preset
 |---|---|---|
 | Input | −24 to +24 dB | Drive into the model |
 | Output | −24 to +24 dB | Level after the model |
-| Normalize | on / off | Use the levels recommended by the capture, so captures play at similar loudness |
+| Normalize | on / off (on) | Bring the capture to a standard loudness, so captures play at similar levels |
+| Calibrate | on / off (on) | Drive the capture as hard as the real gear was driven, from your [interface's input level](#normalize-and-calibrate) |
 | Gate | on / off (off) | Noise gate |
 | Threshold | −100 to 0 dB (−80) | Level under which the gate closes |
 | Bass, Middle, Treble | 0 to 10 (5 is flat) | Tone stack, on Amp and Amp + Cab only |
@@ -44,6 +45,23 @@ same:
 - The **tone stack** is three filters after the model: low shelf at 150 Hz, peak at 425 Hz and
   high shelf at 1.8 kHz. Centred, it costs nothing. Pedals have none: their capture already
   includes their tone knob.
+
+### Normalize and Calibrate
+
+They work like **Normalize output** and **Calibrate input** in the NAM plugin.
+
+- **Normalize** evens out the output. Captures come in at very different volumes; the capture
+  says how loud it is, and Normalize brings it to a common level. Turn it off to hear it raw.
+- **Calibrate** sets the input. Recent captures record the level at which the interface used to
+  make them reached its maximum (`input_level_dbu`). OpenRig compares it with **your** interface
+  and adjusts Input by the difference, so the same pick attack breaks up the amp the same way it
+  did in the room. Captures that don't record it are left alone.
+
+Tell OpenRig the level of your interface in **Settings → Audio interface → Input level** (see
+[Settings](../../setup/settings/#audio-interface)). It applies to every neural block at once.
+
+Presets made when Normalize did both jobs load with Calibrate set like their Normalize, and at
+the default +12 dBu they sound exactly as before.
 
 ### EQ position
 

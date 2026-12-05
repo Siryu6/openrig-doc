@@ -38,6 +38,7 @@ you set once last.
 | **Remote control** | Your phone or tablet as the pedalboard's screen: on / off, password, hotspot | [Remote control](../remote/) |
 | **openrig.eu** | Link your openrig.eu account (your board is filled in with the hardware found), update the board, show your TONE3000 profile | [Sharing rigs](../../using/rigs/#link-your-account), [Your board](../../using/hardware/) |
 | **TONE3000 Connect** | Link your TONE3000 account | [TONE3000](../../using/tone3000/#linking-your-account) |
+| **Audio interface** | The input level of your audio interface, used to calibrate neural captures | [Below](#audio-interface) |
 | **Processing** | How many cores the effects may use: Auto, or 1 up to the number of cores | [Below](#processing) |
 | **Hardware ›** | Opens the Hardware page: footswitches and their GPIO, tap tempo on the last one, the rotary encoder, knob encoders | [Footswitches and encoder](../footswitches/#settings--hardware) |
 | **Backup ›** | Opens the Backup page: back up to a USB drive, restore, undo a restore | [Backup and restore](../backup/) |
@@ -103,6 +104,20 @@ new rotation turns the screen at once, and the Wi-Fi country applies at the next
 file keeps your comments, and a wrong value can still be fixed from a computer.
 
 The card shows on the OpenRig OS only; the desktop app has no `pedalboard.txt`.
+
+## Audio interface
+
+**Input level** is the level, in dBu, at which your audio interface's input reaches its maximum
+(0 dBFS). Neural blocks with **Calibrate** on use it to drive each capture as hard as the gear it
+was made from (see [Normalize and Calibrate](../../using/neural-blocks/#normalize-and-calibrate)).
+It goes from −20 to +30 dBu in 0.5 dB steps, changes the sound at once, and is kept when you
+restart.
+
+To find yours, look in the interface's specifications for the **maximum input level** of the
+input your guitar goes into (instrument or Hi-Z input). It is usually given in dBu; a value in dBV
+is about 2 dB lower, so add 2.2 (+9 dBV ≈ +11.2 dBu). It is given with the input gain at its
+minimum: every dB of gain you add lowers it by one, so set the gain where you want it and adjust,
+or leave the gain at minimum. If the specs don't say, keep the default, **+12 dBu**.
 
 ## Processing
 
