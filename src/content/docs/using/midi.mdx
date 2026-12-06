@@ -3,10 +3,15 @@ title: MIDI
 description: Control presets, scenes and switches from a MIDI controller or a computer on the network, learn any knob.
 ---
 
+import Shot from '../../../components/Shot.astro';
+import card from '../../../assets/shots/settings-midi.png';
+
 OpenRig listens to every MIDI input it finds: USB controllers, the DIN input of an audio
 interface, a computer. Devices can be plugged in or out while it runs; there is nothing to
 select. **Settings** → **MIDI** shows the devices, an activity LED, the channel and the clock
 option.
+
+<Shot src={card} alt="The MIDI card of Settings: two devices, FS-1-WL and MIDI Mate eX, the activity LED, the channel on Omni, Follow MIDI clock on, and a summary of the map" caption="Settings → MIDI with two controllers plugged in." />
 
 It follows the map most floor units share, so a MIDI controller set up for a Line 6 Helix (or a
 HeadRush, a Quad Cortex, a Boss) works as is.

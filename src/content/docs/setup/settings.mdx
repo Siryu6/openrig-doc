@@ -9,6 +9,7 @@ import s2 from '../../../assets/shots/settings-2.png';
 import light from '../../../assets/shots/light-theme.png';
 import picker from '../../../assets/shots/settings-picker.png';
 import menu from '../../../assets/shots/menu.png';
+import inputLevel from '../../../assets/shots/settings-input-level.png';
 
 Open **⋮** → **Settings**. Changes apply at once; there is nothing to save.
 
@@ -43,7 +44,7 @@ you set once last.
 | **Hardware ›** | Opens the Hardware page: footswitches and their GPIO, tap tempo on the last one, the rotary encoder, knob encoders | [Footswitches and knob boards](../footswitches/#settings--hardware) |
 | **Backup ›** | Opens the Backup page: back up to a USB drive, restore, undo a restore | [Backup and restore](../backup/) |
 
-<Shot src={s2} alt="The whole Settings page: Wi-Fi, Audio & system, Display, MIDI, Network MIDI with a MacBook Pro connected, Remote control on, TONE3000 Connect signed in, Processing with DSP cores on Auto (4), and the Hardware entry" caption="The whole Settings page, from Wi-Fi to Hardware." />
+<Shot src={s2} alt="The whole Settings page: Wi-Fi, Audio & system, Display, Scenes, MIDI with two controllers, Network MIDI off, Remote control off, openrig.eu with its Link button, TONE3000 Connect signed in, Audio interface at +12.0 dBu, Processing, and the Hardware and Backup entries" caption="The whole Settings page, from Wi-Fi to Backup." />
 
 With a [rotary encoder](../../using/encoder/), the controls of Settings and of the
 Hardware page can be reached without touching the screen: see [Settings with the
@@ -93,7 +94,7 @@ card out:
 choices, with the current one checked, and tap another. An interface chosen before and now
 unplugged shows as *(not found)*. Sample rate, buffer and periods have **−** and **+**.
 
-<Shot src={picker} alt="The Wi-Fi country list open over Audio & system: DE · Germany, DK · Denmark, ES · Spain, FI · Finland, FR · France checked, GB · United Kingdom" caption="The Wi-Fi country list, the current country checked." />
+<Shot src={picker} alt="The Wi-Fi country list open over Audio & system: ES · Spain, FI · Finland, FR · France checked, GB · United Kingdom, GR · Greece, HU · Hungary" caption="The Wi-Fi country list, the current country checked." />
 
 The card shows the latency of the buffer as you step through the values. Nothing changes until
 you tap **Apply** (**Cancel** goes back): the audio settings restart the audio for a moment, a
@@ -109,6 +110,8 @@ The card shows on the OpenRig OS only; the desktop app has no `pedalboard.txt`.
 was made from (see [Normalize and Calibrate](../../using/neural-blocks/#normalize-and-calibrate)).
 It goes from −20 to +30 dBu in 0.5 dB steps, changes the sound at once, and is kept when you
 restart.
+
+<Shot src={inputLevel} alt="The Audio interface card: Input level at +12.0 dBu with its minus and plus buttons, and how to find the value in the interface's specs" caption="Settings → Audio interface, at the default +12 dBu." />
 
 To find yours, look in the interface's specifications for the **maximum input level** of the
 input your guitar goes into (instrument or Hi-Z input). It is usually given in dBu; a value in dBV
