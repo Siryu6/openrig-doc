@@ -20,6 +20,8 @@ HeadRush, a Quad Cortex, a Boss) works as is.
 | CC32 0 | Leave the setlist |
 | CC32 *n* | Load setlist *n* (setlists sorted by name) |
 | CC49 – CC56 | Footswitches 1 to 8, in the current Live mode. A momentary stomp switch is down at 64 – 127 and up at 0 – 63 |
+| CC57 | Move around the screen, like turning the encoder (a knob in relative mode, see below) |
+| CC58 | Like the encoder's button: a short press selects, holding goes back |
 | CC60 | Looper: 0–63 overdub, 64–127 record |
 | CC61 | Looper: 0–63 stop, 64–127 play |
 | CC63 | Looper: undo |
@@ -32,6 +34,20 @@ HeadRush, a Quad Cortex, a Boss) works as is.
 
 Loading the preset already playing does nothing, so a controller that sends its PC again does
 not cut the tails.
+
+## Moving around the screen from the controller
+
+With no touch screen and no encoder wired (a mini PC on an HDMI screen, for instance), a knob
+and a button of your controller can drive the screen exactly like the
+[rotary encoder](../../setup/footswitches/#the-encoder): turn to move, press to select, hold to go back or
+open the page switcher. Nothing to set in OpenRig, it's all on the controller side:
+
+- set a knob to send **CC57** in a **relative** mode. Controller editors often call it
+  "Relative 1", "binary offset" or "64 ± n": 64 means no move, above turns right, below turns
+  left. A plain 0 – 127 knob doesn't work for this, every value would read as a big jump.
+- set a button to send **CC58** as a **momentary** switch: 127 when pressed, 0 when released.
+
+They keep working while a block is learning MIDI, so you can always reach **Done**.
 
 ## Learning a controller
 
