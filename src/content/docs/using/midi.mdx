@@ -39,7 +39,7 @@ not cut the tails.
 
 With no touch screen and no encoder wired (a mini PC on an HDMI screen, for instance), a knob
 and a button of your controller can drive the screen exactly like the
-[rotary encoder](../../setup/footswitches/#the-encoder): turn to move, press to select, hold to go back or
+[rotary encoder](../encoder/): turn to move, press to select, hold to go back or
 open the page switcher. Nothing to set in OpenRig, it's all on the controller side:
 
 - set a knob to send **CC57** in a **relative** mode. Controller editors often call it
@@ -97,12 +97,6 @@ RTP-MIDI (AppleMIDI), the protocol of macOS's Network MIDI. **Settings** → **N
 the card after **MIDI**, switches it on (it is off by default) and names the session: the
 pedal's host name (`pedalboard`) unless you set one, up to 32 letters, digits, spaces, dots,
 dashes or underscores.
-
-:::note[OpenRig 0.14.0 and later]
-Network MIDI works on the OpenRig OS from 0.14.0. The 0.13.0 image was released without the
-service behind it (rtpmidid), so switching it on there had no effect.
-[Update](../../setup/updates/) to 0.14.0 or later.
-:::
 
 Once on, the pedal announces itself over Bonjour and listens on UDP 5004 and 5005. On the
 computer:

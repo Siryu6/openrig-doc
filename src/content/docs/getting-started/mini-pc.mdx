@@ -9,7 +9,7 @@ OpenRig also runs on x86_64 PCs that boot in UEFI mode and have Intel graphics: 
 mini PC, a Lenovo ThinkCentre Tiny and the like.
 
 :::danger[Check the CPU first: AVX2 is required]
-Since 0.10.0 the image is built for **x86-64-v3**: the CPU needs **AVX2 and FMA**. Intel from
+The image is built for **x86-64-v3**: the CPU needs **AVX2 and FMA**. Intel from
 Haswell (2013) on, the N100 included, and AMD from Excavator and Zen on have them. Celerons and
 Pentiums without AVX2 (J4125, N4020, N5105, J3455…) cannot start the image. From any Linux on that
 PC (a live USB stick will do):
@@ -24,13 +24,14 @@ models run about 1.8 times faster than with the older instruction set. More in
 :::
 
 :::caution
-The x86_64 image is tested in QEMU only so far. AMD graphics are not supported yet.
+The x86_64 image is tested in QEMU, and by some community members on their own PCs. AMD graphics are not supported yet.
 :::
 
 <Steps>
 
-1. Download `openrig-os-<version>-x86_64.img.xz` from the
-   [releases page](https://github.com/Siryu6/OpenRig/releases).
+1. Download `openrig-os-<version>-x86_64.img.xz` from
+   [openrig.eu/download](https://openrig.eu/download), or from the
+   [releases page](https://github.com/Siryu6/OpenRig/releases) on GitHub.
 
 2. Write it to a USB stick or an SSD, the same way as for the
    [Raspberry Pi](../raspberry-pi/). The whole disk is used: it erases it.

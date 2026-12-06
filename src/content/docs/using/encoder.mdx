@@ -1,0 +1,80 @@
+---
+title: Playing with the encoder
+description: Drive every page of the pedalboard with a rotary encoder, without touching the screen.
+---
+
+A rotary encoder with a push button, wired to the Pi (see
+[Footswitches and knob boards](../../setup/footswitches/)), drives the whole UI without the
+touch screen. 
+**Turn** to move, **press** to open or
+adjust, **hold** (0.6 s) to go back. A frame shows what is focused; it gets thicker while you
+adjust a value. On a USB keyboard, the arrows turn, `Return` presses and `Escape` holds. A MIDI
+controller can do the same with a knob and a button: see
+[Moving around the screen from the controller](../midi/#moving-around-the-screen-from-the-controller).
+
+| Page | Turn | Press | Hold |
+|---|---|---|---|
+| [Rack](../rack/) | Select a block; past the last one, the **+** button (an empty rack starts there) | Open the block's editor, or on **+** the Add effect page (the new block goes at the end of the chain) | Page switcher |
+| [Block editor](../editor/#with-the-encoder) | Go through the controls, Arrange, On and the bin | Adjust the control | Back to the rack |
+| [Add effect](../rack/#adding-a-block) | Go through the list; before the first line, the **Favorites** chip | Add the block, or on the chip show your favorites or all effects | Clear the search, then back to the rack |
+| [Presets](../presets/) | Pick a preset | Load it | Page switcher |
+| [Live](../live/#with-the-encoder) | The switches, then the tempo, tap and the mode | Act like the footswitch, or adjust the tempo | Page switcher |
+| [Looper](../tuner-looper/#looper) | The buttons, then the values (tempo, length, click…) | Trigger it, or adjust a value | Page switcher |
+| [Tuner](../tuner-looper/#tuner) | Mute and the reference pitch | Toggle mute, or adjust the pitch | Page switcher |
+| [Settings](../../setup/settings/) | Every control, card by card from the top | What a tap does, or adjust a value | Page switcher |
+| [Hardware](../../setup/footswitches/#settings--hardware) | The footswitches, tap tempo and knob encoders | What a tap does, or adjust a value | Back to Settings |
+
+## Adjusting a value
+
+A block's control, the tempo, the looper's values, the tuner's reference pitch and the steppers
+and segments of Settings work the same way:
+
+1. Press to start adjusting.
+2. Turn to change the value.
+3. Press to keep it, or hold to go back to the value before.
+
+A switch flips at once on a press.
+
+## Page switcher
+
+Holding on a main page opens the page switcher: Rack, Presets, Live, Tuner, Looper and Settings.
+Turn to pick a page, press to open it. Tapping a page works too.
+
+Hold also goes back one level elsewhere: it closes the **⋮** menu, the power and update dialogs and
+the on-screen keyboard, leaves the store, the setlists and the Routing & EQ page. While a dialog is
+open, the encoder never acts on the page behind it.
+
+## Settings with the encoder
+
+The encoder reaches the controls of [Settings](../../setup/settings/) and of the Hardware page,
+card by card from the top:
+
+- A **press** does what a tap does: flips a switch, taps a button, opens **Hardware ›**.
+- A **stepper** (sample rate, buffer, DSP cores…) or a **segmented** control (screen rotation, the
+  hotspot): press, turn to change it, press again to stop.
+- A **list** (Interface, Wi-Fi country): press to open it, turn to move, press to pick, hold to
+  close it.
+- **Audio & system**: after a change, turn on to **Cancel** or **Apply**.
+- **Wi-Fi**: **Scan**, the switch, then the networks. A press on a saved network shows
+  **Connect** or **Disconnect** and **Forget**, which the next turns reach (hold closes them); on
+  a new secured network it opens the password keyboard.
+- **Scenes**: **Scene edits**, a segmented control (Keep or Discard).
+- **Network MIDI**: **Allow** and **Block** of each computer connected, **Remove** of each device
+  listed.
+- **Remote control**: the switch, the hotspot, **Change password** and **Sign out all devices**.
+- **openrig.eu**: **Link** (or **Cancel** while it waits); once linked, **Show my TONE3000
+  profile** and **Unlink**, which stops first on **Cancel**, then on the **Unlink** that confirms.
+  See [Link your pedalboard](../link/).
+- **TONE3000 Connect**: **Edit** and **Connect**; once linked, **Disconnect** stops first on
+  **Cancel**, then on the **Disconnect** that confirms.
+- **Audio interface**: **Input level**, a stepper.
+- A text field (a password, the session name) opens the on-screen keyboard: type on the screen or
+  a USB keyboard; a hold cancels it.
+
+On the Hardware page the encoder skips its own settings (on / off, A and B pins, push button and
+its GPIO, steps per detent): changed with the encoder, they would apply at once and cut it off.
+Set them by touch.
+
+The **Backup** card is not reached by the encoder yet: open it by touch or from the
+[remote control](../../setup/remote/).
+

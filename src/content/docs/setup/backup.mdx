@@ -13,18 +13,13 @@ write a new card, to move to another OpenRig, or to go back after a mistake.
 
 Open **⋮** → **Settings** → **Backup** (the last card).
 
-:::note[After OpenRig 0.14.3]
-Backup comes with the first release after OpenRig 0.14.3.
-:::
-
 <Shot src={panel} alt="The Backup page: on the left, Back up with the Include models and plugins switch off, a warning about one model of your own, a note that passwords, accounts and Wi-Fi keys are never saved, and the Back up to USB drive button; on the right, Restore with two backups on the USB drive, one marked FULL, a Download button for one TONE3000 model and Undo restore" caption="Back up on the left, restore on the right." />
 
 ## Back up
 
-Plug in a USB drive (FAT32, exFAT or ext4) and tap **Back up to USB drive**. The file,
-`openrig-backup-<date>-<time>.tar.gz`, goes at the top of the drive. On an ext4 drive it goes
-in the `OpenRig` folder, which the pedal makes for itself. Then tap **Eject**, under the
-button, before you pull the drive out. Eject ejects only the drive the panel shows.
+Plug in a [USB drive](../usb-drives/) and tap **Back up to USB drive**. The file,
+`openrig-backup-<date>-<time>.tar.gz`, goes at the top of the drive (in its `OpenRig` folder on
+ext4). Then tap **Eject**, under the button, before you pull the drive out.
 
 With no USB drive, the button reads **Back up on the pedal**: the backup stays on the pedal
 (the last 3 are kept). Download it from the [remote control](#from-the-remote-control).
@@ -77,6 +72,5 @@ A file sent or received this way is 512 MB at most. For larger backups, use a US
 
 ## On a computer
 
-The desktop app has the same page. USB drives are found where the desktop mounts them
-(`/media/<user>/` or `/run/media/<user>/` on Linux, `/Volumes/` on macOS). After a restore, the
-app starts again by itself.
+The desktop app has the same page, and finds USB drives where the desktop mounts them (see
+[USB drives](../usb-drives/#on-a-computer)). After a restore, the app starts again by itself.

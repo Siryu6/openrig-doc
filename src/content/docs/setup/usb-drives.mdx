@@ -1,0 +1,29 @@
+---
+title: USB drives
+description: Which USB drives the pedalboard reads, where it writes, and how to eject them.
+---
+
+A USB drive carries [rig files](../../using/rig-files/) and [backups](../backup/) between
+pedalboards and computers, without a network.
+
+## Formats
+
+Plug in a stick or a disk formatted **FAT32**, **exFAT** or **ext4**: the pedalboard reads it at
+once, and the Rigs panel and the Backup page show what it holds without a refresh.
+
+- On FAT32 and exFAT, rigs and backups go at the top of the drive.
+- On ext4, the pedalboard writes in an `OpenRig` folder, which it makes for itself, and leaves
+  your other files as they are.
+
+Rigs and backups are read from the top of the drive and from its `OpenRig` folder.
+
+## Eject
+
+Tap **Eject** (in the Rigs panel or on the Backup page) before you pull the drive out. Eject
+ejects only the drive the panel shows. Pulled out without Eject, the files already written are
+safe; one being written is lost.
+
+## On a computer
+
+The desktop app finds USB drives where the desktop mounts them: `/media/<user>/` or
+`/run/media/<user>/` on Linux, `/Volumes/` on macOS.
