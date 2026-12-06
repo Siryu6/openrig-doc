@@ -46,27 +46,32 @@ pedalboard-report > report.txt
 
 ## Files
 
+Most files never need SSH: rigs come from [openrig.eu](../../using/rigs/) or a
+[USB drive](../../setup/usb-drives/), backups from the [Backup page](../../setup/backup/) or the
+remote control, plugins from the [store](../../setup/store/). SSH is for your own model files
+and plugins.
+
 Your data lives in `/data/pedalboard`:
 
 | Folder | What it holds |
 |---|---|
 | `models/` | Neural captures and impulse responses, `Tone3000/` for downloads |
 | `presets/`, `scenes/` | Presets and setlists |
-| `rigs/` | Exported and imported [rigs](../../using/rigs/) (`.openrig` files) |
+| `rigs/` | [Rig files](../../using/rig-files/) (`.openrig`) exported and imported; rigs from [openrig.eu](../../using/rigs/) install without them |
 | `lv2/` | LV2 plugin bundles |
 
 Copy files with `scp -O`, then give them to the app:
 
 ```bash
-scp -O -r "My Rig" root@192.168.1.42:/data/pedalboard/models/
+scp -O -r "My captures" root@192.168.1.42:/data/pedalboard/models/
 ssh root@192.168.1.42 'chown -R pedalboard:pedalboard /data/pedalboard'
 ```
 
 ### Back up
 
-The simplest way is **Settings** → **Backup**: see [Backup and restore](../../setup/backup/).
-Over SSH, you can also copy the whole data folder off before writing a new image to the card,
-which erases it:
+Use **Settings** → **Backup**, or **Download backup** on the remote control: see
+[Backup and restore](../../setup/backup/). Over SSH, you can also copy the whole data folder off
+before writing a new image to the card, which erases it:
 
 ```bash
 ssh root@192.168.1.42 'tar -cf - -C /data pedalboard' > openrig-backup.tar

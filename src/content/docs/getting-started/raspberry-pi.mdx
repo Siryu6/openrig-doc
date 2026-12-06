@@ -5,11 +5,12 @@ description: Write the OpenRig image to a micro SD card and boot it.
 
 import { Steps } from '@astrojs/starlight/components';
 
-Everything comes from the [releases page](https://github.com/Siryu6/OpenRig/releases).
+The image is on [openrig.eu/download](https://openrig.eu/download), and on the
+[releases page](https://github.com/Siryu6/OpenRig/releases) on GitHub.
 
 <Steps>
 
-1. Download `openrig-os-<version>-rpi5.img.xz` from the latest release.
+1. Download `openrig-os-<version>-rpi5.img.xz`, the latest release.
 
 2. Write it to a micro SD card with [Raspberry Pi Imager](https://www.raspberrypi.com/software/):
    **Choose OS** → **Use custom**, pick the file, and skip the OS customisation (the image
@@ -34,10 +35,8 @@ Everything comes from the [releases page](https://github.com/Siryu6/OpenRig/rele
 
 ## Changing the interface or the buffer
 
-The first USB interface (or sound HAT) is used, at 48 kHz with 128 × 2 frames. To pick another
-interface or change the buffer, use **Settings → [Audio & system](../../setup/settings/#audio--system)**
-on the pedalboard. It writes `pedalboard.txt` on the card's first partition, which you can also
-edit from a computer: see [pedalboard.txt](../../setup/pedalboard-txt/).
+The first USB interface (or sound HAT) is used, at 48 kHz with 128 × 2 frames. To change them,
+see **Settings → [Audio & system](../../setup/settings/#audio--system)**.
 
 ## Moving from an older card
 

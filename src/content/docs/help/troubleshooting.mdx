@@ -77,7 +77,13 @@ Use that supply, or a powered USB hub.
 
 ## Clicks and crackles
 
-See [Performance](../../setup/performance/#if-you-hear-clicks).
+1. Look at the **Dropouts** count in the [monitor](../../setup/performance/) while it clicks.
+2. If the DSP load is high, check that **Settings → Processing → DSP cores** is on **Auto**, then
+   lighten the chain: Light quality, smaller captures, fewer blocks after a stereo split (see
+   [What costs what](../../setup/performance/#what-costs-what)).
+3. If the load is low but xruns still rise, raise the buffer to 256 frames in
+   **Settings → Audio & system** (or `period=256` in [pedalboard.txt](../../setup/pedalboard-txt/)).
+4. On a Pi, check for under-voltage in the monitor: use the official 27 W supply.
 
 ## A block went silent for a moment
 
@@ -89,7 +95,9 @@ another preset. `grep -E "ERROR|WARN" /var/log/messages` shows what happened; se
 
 ## The tone sounds wrong with a capture
 
-Neural captures are trained at 48 kHz. Check that `sample_rate=48000` in `pedalboard.txt`.
+Neural captures are trained at 48 kHz. Check that **Sample rate** is 48 kHz in
+**Settings → [Audio & system](../../setup/settings/#audio--system)** (`sample_rate=48000` in
+[pedalboard.txt](../../setup/pedalboard-txt/)).
 Turn **Normalize** and **Calibrate** on in the block, set your interface's level in
 **Settings → Audio interface** (see [Audio interface](../../setup/settings/#audio-interface)),
 then adjust **Input** to taste.

@@ -1,6 +1,6 @@
 ---
-title: Footswitches and encoder
-description: Wire footswitches, a rotary encoder and knob encoders to the Raspberry Pi.
+title: Footswitches and knob boards
+description: Wire footswitches, a rotary encoder and knob encoder boards to the Raspberry Pi, and set them up on the Hardware page.
 ---
 
 import Shot from '../../../components/Shot.astro';
@@ -49,7 +49,7 @@ cutting the HAT off its pins. The Hardware page says which, for instance
 
 ## Settings → Hardware
 
-**⋮** → **Settings** → **Hardware**, the last card of Settings, opens the Hardware page. It sets
+**⋮** → **Settings** → **Hardware**, near the end of Settings, opens the Hardware page. It sets
 what is wired:
 
 <Shot src={hw} alt="The Hardware page: 4 footswitches on GPIO 17, 27, 22 and 23, each with a LED, and Tap tempo on FS 4 turned on" caption="The Hardware page: four footswitches, the last one tapping the tempo." />
@@ -75,68 +75,9 @@ Stomp mode, scenes in Scenes mode, presets in Setlist mode. They act when presse
 
 ## The encoder
 
-The encoder drives the whole UI without the touch screen. **Turn** to move, **press** to open or
-adjust, **hold** (0.6 s) to go back. A frame shows what is focused; it gets thicker while you
-adjust a value. On a USB keyboard, the arrows turn, `Return` presses and `Escape` holds. A MIDI
-controller can do the same with a knob and a button: see
-[Moving around the screen from the controller](../../using/midi/#moving-around-the-screen-from-the-controller).
-
-| Page | Turn | Press | Hold |
-|---|---|---|---|
-| [Rack](../../using/rack/) | Select a block; past the last one, the **+** button (an empty rack starts there) | Open the block's editor, or on **+** the Add effect page (the new block goes at the end of the chain) | Page switcher |
-| [Block editor](../../using/editor/#with-the-encoder) | Go through the controls, Arrange, On and the bin | Adjust the control | Back to the rack |
-| [Add effect](../../using/rack/#adding-a-block) | Go through the list; before the first line, the **Favorites** chip | Add the block, or on the chip show your favorites or all effects | Clear the search, then back to the rack |
-| [Presets](../../using/presets/) | Pick a preset | Load it | Page switcher |
-| [Live](../../using/live/#with-the-encoder) | The switches, then the tempo, tap and the mode | Act like the footswitch, or adjust the tempo | Page switcher |
-| [Looper](../../using/tuner-looper/#looper) | Record, Overdub, Play, Stop, Undo, Clear, Loop ×2, ½ Speed, Loops, then the tempo, TAP, the time signature, the length, Count-in, Quantize, Click, the click level and the level | Trigger it, or adjust a value | Page switcher |
-| [Tuner](../../using/tuner-looper/#tuner) | Mute and the reference pitch | Toggle mute, or adjust the pitch | Page switcher |
-| [Settings](../settings/) | Every control, card by card from the top | What a tap does, or adjust a value | Page switcher |
-| [Hardware](#settings--hardware) | The footswitches, tap tempo and knob encoders | What a tap does, or adjust a value | Back to Settings |
-
-### Adjusting a value
-
-A block's control, the tempo, the looper's values, the tuner's reference pitch and the steppers
-and segments of Settings work the same way:
-
-1. Press to start adjusting.
-2. Turn to change the value.
-3. Press to keep it, or hold to go back to the value before.
-
-A switch flips at once on a press.
-
-### Page switcher
-
-Holding on a main page opens the page switcher: Rack, Presets, Live, Tuner, Looper and Settings.
-Turn to pick a page, press to open it. Tapping a page works too.
-
-Hold also goes back one level elsewhere: it closes the **⋮** menu, the power and update dialogs and
-the on-screen keyboard, leaves the store, the setlists and the Routing & EQ page. While a dialog is
-open, the encoder never acts on the page behind it.
-
-### Settings with the encoder
-
-Since OpenRig 0.14.0 the encoder reaches every control of [Settings](../settings/) and of the
-Hardware page, card by card from the top:
-
-- A **press** does what a tap does: flips a switch, taps a button, opens **Hardware ›**.
-- A **stepper** (sample rate, buffer, DSP cores…) or a **segmented** control (screen rotation, the
-  hotspot): press, turn to change it, press again to stop.
-- A **list** (Interface, Wi-Fi country): press to open it, turn to move, press to pick, hold to
-  close it.
-- **Audio & system**: after a change, turn on to **Cancel** or **Apply**.
-- **Wi-Fi**: **Scan**, the switch, then the networks. A press on a saved network shows
-  **Connect** or **Disconnect** and **Forget**, which the next turns reach (hold closes them); on
-  a new secured network it opens the password keyboard.
-- **Network MIDI**: **Allow** and **Block** of each computer connected, **Remove** of each device
-  listed.
-- **TONE3000 Connect**: **Disconnect** stops first on **Cancel**, then on the **Disconnect** that
-  confirms.
-- A text field (a password, the session name) opens the on-screen keyboard: type on the screen or
-  a USB keyboard; a hold cancels it.
-
-On the Hardware page the encoder skips its own settings (on / off, A and B pins, push button and
-its GPIO, steps per detent): changed with the encoder, they would apply at once and cut it off.
-Set them by touch.
+A rotary encoder drives the whole UI without the touch screen: turn to move, press to open or
+adjust, hold to go back. How it works on each page: see
+[Playing with the encoder](../../using/encoder/).
 
 ## Knob encoders (I2C)
 

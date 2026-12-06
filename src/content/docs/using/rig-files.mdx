@@ -1,0 +1,55 @@
+---
+title: Rig files
+description: Export a preset as an .openrig file, import one, and carry rigs on a USB drive.
+---
+
+A [rig](../rigs/) is also a file, `.openrig`, to keep a sound aside or pass it to another
+pedalboard without a network. The easiest way to share one is still
+[openrig.eu](../rigs/): files are for a USB drive, a backup of your own, or a rig that cannot be
+published.
+
+On the **Presets** page, the share icon next to **Save** opens the **Rigs** panel. The **This
+pedalboard** tab has an **Export** card at the top and the **Import** list under it.
+
+## Export
+
+The **Export** card exports the chain as it is now, under the name of the current preset.
+
+- **Author**: your name, written in every rig you export. Set it once, it is kept. Leave it
+  empty to stay anonymous.
+- **MIDI CCs**: the MIDI controls learned by the blocks fit your own controller, so they are
+  left out unless this is on.
+- **Export** writes the rig to `rigs/<name>.openrig` in the pedalboard's data folder.
+  **To USB** writes it to a [USB drive](../../setup/usb-drives/) too, when one is plugged in.
+  **Eject**, next to it, makes the drive safe to pull out.
+
+The note under the title lists what only this pedalboard has: a plugin you copied by hand, or a
+model or impulse response of your own. Those are listed in the rig by name only; it still
+installs elsewhere, without them, but cannot be published on openrig.eu.
+
+## Import
+
+The **Import** list shows the `.openrig` files of the `rigs` folder and of mounted
+[USB drives](../../setup/usb-drives/) (marked **USB**); a drive plugged in shows up
+without a refresh. Tap one to see what it needs, item by item, with the same tags as a rig from
+openrig.eu (see [Browse and install](../rigs/#browse-and-install)).
+
+**Install rig** installs and downloads what it can, and keeps going when one item fails. It
+then saves the chain as a new preset, with the paths of this pedalboard, and loads it. Each item
+then shows **INSTALLED** or **FAILED**, and why. A rig file is checked the same way as one from
+the site: see [Safety](../rigs/#safety).
+
+## Advanced: copying files by hand
+
+Without a USB drive, copy rigs into `/data/pedalboard/rigs` over the network (see
+[SSH and logs](../../help/ssh/#files)):
+
+```bash
+scp -O "Plexi Crunch.openrig" root@192.168.1.42:/data/pedalboard/rigs/
+ssh root@192.168.1.42 'chown -R pedalboard:pedalboard /data/pedalboard'
+```
+
+With the desktop app, the data folder is `~/.local/share/pedalboard` on Linux (or
+`$PEDALBOARD_DATA_DIR`), and USB drives are found where the desktop mounts them (see
+[USB drives](../../setup/usb-drives/#on-a-computer)). On Windows, copy files into the `rigs`
+folder.

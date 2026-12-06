@@ -21,7 +21,7 @@ work. It only listens while its page is open, so it costs nothing the rest of th
 
 Open it from the **Tuner** tab, by holding the tap footswitch, or with MIDI CC68.
 
-With a [rotary encoder](../../setup/footswitches/#the-encoder), a press on **Mute while tuning**
+With a [rotary encoder](../encoder/), a press on **Mute while tuning**
 toggles it. On **Reference**, press, turn to change it by 1 Hz per click, then press to keep it
 or hold to go back.
 
@@ -112,18 +112,20 @@ full speed.
 - The bin deletes one, after a confirmation. To rename a loop, save it again under the new name
   and delete the old one.
 
+A [backup](../../setup/backup/) carries your saved loops to another pedal.
+
 Loops are standard WAV files (32-bit float, stereo), with a small file next to each for its name,
-bars, tempo and time signature. They are in the `loops` folder of the data directory:
-`/data/pedalboard/loops` on the pedalboard (see [SSH and logs](../../help/ssh/#files)),
-`~/.local/share/pedalboard/loops` with the desktop app on Linux. A WAV file copied there is
-listed too, as a loop of free length.
+bars, tempo and time signature. To get the WAV files out, or to bring your own, use the `loops`
+folder of the data directory over [SSH](../../help/ssh/#files): `/data/pedalboard/loops` on the
+pedalboard, `~/.local/share/pedalboard/loops` with the desktop app on Linux. A WAV file copied
+there is listed too, as a loop of free length.
 
 ### MIDI and encoder
 
 The looper can be driven over MIDI: CC60 to CC63 for the transport and undo, CC66 for half speed
 (0–63 full speed, 64–127 half speed). See [MIDI](../midi/).
 
-With a [rotary encoder](../../setup/footswitches/#the-encoder), turn to go through Record,
+With a [rotary encoder](../encoder/), turn to go through Record,
 Overdub, Play, Stop, Undo, Clear, Loop ×2, ½ Speed and Loops, then the tempo, TAP, the time signature,
 the length, Count-in, Quantize, Click, the click level and the volume. Press to trigger a button. On a
 value, press, turn to change it (the volume by 5 % per click), then press to keep it or hold to

@@ -6,7 +6,7 @@ description: The hardware OpenRig runs on, and what to look for.
 OpenRig needs no custom board: every part is a standard one.
 
 :::caution[x86_64: the CPU needs AVX2]
-Since 0.10.0 the x86_64 image is built for **x86-64-v3**: the processor needs AVX2 and FMA.
+The x86_64 image is built for **x86-64-v3**: the processor needs AVX2 and FMA.
 That is any Intel CPU from Haswell (2013) on, the N100 included, and AMD from Excavator and Zen
 on. Low-power Celerons and Pentiums without AVX2 (J4125, N4020, J3455…) cannot start it. On a
 running Linux, `grep -o avx2 /proc/cpuinfo` prints `avx2` if the CPU has it: check before buying.
@@ -36,6 +36,9 @@ it limits them to 600 mA. A touchscreen and an audio interface both powered from
 27 W supply, or they drop out.
 
 ## Audio interface
+
+Before buying, look at the community hardware list, [openrig.eu/hardware](https://openrig.eu/hardware):
+each interface shows the boards that use it, so you see who already plays with it.
 
 Any interface that Linux sees without a driver works; the first one found is used. It was
 tested with a Focusrite Scarlett 2i2 at 48 kHz and 128 × 2 frames, about 5 ms of buffer each
@@ -68,15 +71,15 @@ and 8265 need 0.19.0 or later.
 | AMD Ryzen (Zen), and AMD from Excavator on | Older AMD (Jaguar, Bulldozer, Piledriver) |
 
 :::caution
-The x86_64 image is tested in QEMU only so far. Reports from real mini PCs are welcome.
+The x86_64 image is tested in QEMU, and by some community members on their own PCs. Reports from real mini PCs are welcome.
 :::
 
-## Footswitches and encoder
+## Footswitches and knobs
 
 Optional. Momentary footswitches wire between a GPIO pin and ground, with no resistor: the Pi's
 internal pull-ups are used. A rotary encoder (A, B and its push button) drives the UI like the
 arrow keys. I2C encoder boards (Adafruit, M5Stack) turn the knobs of the rack's strip, and the M5Stack 8Angle
 sets them with potentiometers. See
-[Footswitches and encoder](../../setup/footswitches/).
+[Footswitches and knob boards](../../setup/footswitches/).
 
 Any MIDI controller works too, with nothing to wire: see [MIDI](../../using/midi/).
