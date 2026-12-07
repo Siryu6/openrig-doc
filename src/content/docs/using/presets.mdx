@@ -50,7 +50,7 @@ and for every split its A/B side, mix and pans. It does not add or remove blocks
 the same in every scene of the preset.
 
 - What a stomp or a tweak does when you leave the scene is up to you, in **Settings** →
-  **Scenes** → **Scene edits**:
+  **Scenes and presets** → **Scene edits**:
   - **Keep** (the default): it stays with the scene where you made it, until the preset is
     loaded again.
   - **Discard**: it is dropped, and every scene comes back as saved. Stomp the delay on for one
@@ -67,6 +67,22 @@ the same in every scene of the preset.
 
 Scenes are switched and renamed on the [Live page](../live/). The top bar shows the current
 scene in amber above the preset name.
+
+## Spillover
+
+When you change preset, the delays and reverbs of the old one ring out under the new one: the
+last note of the verse keeps echoing while the chorus preset is already playing. The old preset
+stops taking your guitar, and plays on until its delays and reverbs have gone quiet, or for 30
+seconds at most. Effects after them in the old chain, a volume pedal or an EQ, keep shaping the
+tail as before.
+
+It is on by default. To have a preset change stop the old sound at once, set **Settings** →
+**Scenes and presets** → **Preset change** to **Cut**. Spillover still uses the
+[Trails](../editor/#trails) switch of each block: a delay with Trails off goes quiet when you
+leave the preset.
+
+Only one old preset rings out at a time: change preset again before its tail has ended, and that
+tail fades out quickly to make room for the next one.
 
 ## Setlists
 

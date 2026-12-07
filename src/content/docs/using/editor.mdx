@@ -87,6 +87,24 @@ once, with no gap in the sound.
 Settings are in [backups](../../setup/backup/), with the presets. A [rig](../rigs/) does not need
 them: it carries the values of its blocks.
 
+## Trails
+
+Delays and reverbs have a **Trails** card under Settings. It says what happens to the sound
+already in the block when you switch it off, with a tap, a footswitch or a
+[scene](../presets/#scenes):
+
+- **on**, the default: switched off, its tail rings out. The echoes and the reverb fade away
+  naturally, for 30 seconds at most.
+- **off**: switched off, it goes quiet at once.
+
+Turn it off for a delay you want to stop dead at the end of a riff, or a big reverb you don't
+want washing over the next part. Leave it on for the rest. Trails also decide whether a block
+rings out when you change preset (see [Spillover](../presets/#spillover)).
+
+The choice is saved in the preset, block by block. Flip it while a tail is still playing, and the
+change waits for that tail to end instead of cutting it. Plugins that have their own bypass switch
+handle their tail themselves when Trails is on.
+
 ## Controls
 
 Knobs turn with a vertical drag. Switches toggle with a tap. Lists open as a chooser. LV2

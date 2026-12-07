@@ -100,6 +100,8 @@ switches, then the tempo, **TAP** and the mode.
 ## Tails
 
 Delays and reverbs keep ringing when they are bypassed: their input fades out, their output
-plays on until it is silent. Tails carry over scene changes and stomps. A preset change or
-adding a block crossfades to a new chain in 20 ms, which ends them. Other blocks are bypassed
-with a 10 ms ramp, so there is no click.
+plays on until it is silent, or for 30 seconds at most. Tails carry over scene changes and
+stomps, and each block's [Trails](../editor/#trails) switch in its editor can turn them off.
+On a preset change, the old preset's delays and reverbs ring out under the new one: see
+[Spillover](../presets/#spillover). Adding or removing a block crossfades to a new chain in 20 ms,
+which ends them. Other blocks are bypassed with a 10 ms ramp, so there is no click.
