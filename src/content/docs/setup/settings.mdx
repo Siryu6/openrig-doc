@@ -117,11 +117,12 @@ It goes from −20 to +30 dBu in 0.5 dB steps, changes the sound at once, even o
 playing, and is kept when you restart.
 
 It is **Not set** at first. Then neural blocks assume +12 dBu, a common value, and circuit pedals
-keep their factory voicing. **Clear** brings it back to Not set. If you used OpenRig when +12 dBu
+keep their factory voicing. Once a level is set, a **Clear** button
+next to it brings it back to Not set. If you used OpenRig when +12 dBu
 was the default, nothing changes: that old default loads as Not set, and a level you chose is
 kept.
 
-<Shot src={inputLevel} alt="The Audio interface card: Input level at +12.0 dBu with its minus and plus buttons, and how to find the value in the interface's specs" caption="Settings → Audio interface, at the default +12 dBu." />
+<Shot src={inputLevel} alt="The Audio interface card: Input level Not set with its minus and plus buttons, and how to find the value in the interface's specs" caption="Settings → Audio interface, Not set as it comes." />
 
 To find yours, look in the interface's specifications for the **maximum input level** of the
 input your guitar goes into (instrument or Hi-Z input). It is usually given in dBu; a value in dBV
