@@ -1,6 +1,6 @@
 ---
 title: Plugin views
-description: "The curve or scope above a block's controls, and what each one shows: EQ, dynamics, delay, modulation, reverb, filter, pitch and drive."
+description: "The curve or scope above a block's controls, and what each one shows: EQ, dynamics, delay, modulation, reverb, filter, wah, pitch and drive."
 ---
 
 import Shot from '../../../components/Shot.astro';
@@ -10,6 +10,8 @@ import delay from '../../../assets/shots/views-delay.png';
 import lfo from '../../../assets/shots/views-lfo.png';
 import reverb from '../../../assets/shots/views-reverb.png';
 import filter from '../../../assets/shots/views-filter.png';
+import sweep from '../../../assets/shots/views-sweep.png';
+import swell from '../../../assets/shots/views-swell.png';
 import pitch from '../../../assets/shots/views-pitch.png';
 import drive from '../../../assets/shots/views-drive.png';
 
@@ -83,7 +85,8 @@ the rate sits on the beat or drifts across it.
 - On a stereo plugin whose right channel runs at another phase, the right channel is drawn in
   grey next to the left.
 - When the plugin reports where its LFO is, a cursor follows it as it plays.
-- The caption gives the rate and depth, for example "5 Hz · 50 % deep".
+- The caption gives the rate and depth, for example "5 Hz · 50 % deep". A slow rate keeps its
+  decimals: "0.25 Hz".
 
 A plugin with two LFOs (a rotary speaker), or whose rate has no unit, keeps the plain scope:
 guessing there would draw something wrong.
@@ -102,6 +105,17 @@ down to −60 dB, which it reaches at the decay time (RT60).
   "RT60 1.3 s · pre 4 ms · bands at 500 Hz / 5.5 kHz".
 - On the left, the last seconds in and out.
 
+A swell (OR Swell) fades its reverb in before it decays. Its view shows that too:
+
+- The slope starts with the rise: from the pre-delay, the level climbs smoothly to the top over
+  the rise time, then decays as above.
+- Drag **R**, at the top of the rise, across to set the rise time.
+- While you play, a bar at the left edge of the curve shows how far the swell has opened
+  ("swell 35 %"): it climbs on each note and drops back when you stop.
+- The caption adds the rise, for example "… · swell 800 ms".
+
+<Shot src={swell} alt="The editor of OR Swell: the decay curve rising from P to R over 800 ms then falling through T to 6 s, a grey line for the highs, and the swell bar at the left edge at 35 %; the caption reads Reverb, RT60 6.0 s, pre 30 ms, swell 800 ms" caption="OR Swell: the rise before the decay, and how far the swell is open right now." />
+
 A reverb whose decay has no unit in seconds shows only the last six seconds in and out, falling
 fast so each tail shows as it is, not as a meter falls.
 
@@ -118,6 +132,20 @@ fast so each tail shows as it is, not as a meter falls.
 A filter whose cutoff is not given in hertz keeps the measured curve, without the point.
 
 <Shot src={filter} alt="The editor of C* AutoFilter in band-pass: its measured response peaking near 2.6 kHz with the F point, over the spectrum; the caption reads Filter, 2.6 kHz, resonance 25 %" caption="C* AutoFilter: the F point moves the cutoff and the resonance." />
+
+A wah or an envelope filter (OR Wah, OR Envelope Filter) shows its whole sweep instead:
+
+- The band it sweeps, from its heel (**L**) to its toe (**H**), is shaded, with a bar along the top
+  filled up to where the filter is now. Drag **L** and **H** across to set the ends.
+- The filter is the peak, drawn as sharp as its resonance, with its frequency beside it.
+- **P**, on top of the peak, is the pedal: drag it across to move the pedal, and up and down for
+  the resonance.
+- An envelope filter, or a wah moved by an expression pedal, moves its peak live as you play;
+  where the knobs put it stays in grey underneath.
+- The caption gives the sweep, the pedal and the resonance, for example
+  "350 Hz → 2.2 kHz · pedal 65 % · Q 4.0".
+
+<Shot src={sweep} alt="The editor of OR Wah: the band from L at 350 Hz to H at 2.2 kHz shaded, the bar along its top filled to the pedal, and the peak at 1.2 kHz with the P point on top, over the spectrum in and out; the caption reads Filter, 350 Hz to 2.2 kHz, pedal 65 %, Q 4.0" caption="OR Wah at 65 %: the peak sits at 1.2 kHz, between the heel and the toe." />
 
 ## Pitch shifters
 
