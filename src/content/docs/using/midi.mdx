@@ -56,8 +56,8 @@ They keep working while a block is learning MIDI, so you can always reach **Done
 
 ## Learning a controller
 
-Any control of any block can follow a MIDI controller, such as an expression pedal on a wah or a
-volume.
+Any control of any block can follow a MIDI controller, such as an expression pedal on a volume.
+A wah made for OpenRig does not even need this: see [Expression pedal](#expression-pedal).
 
 1. Open the block's [editor](../editor/) and tap **MIDI**.
 2. Touch a control, then move the pedal or knob of your controller (or the other way round).
@@ -76,6 +76,32 @@ After learning, the banner shows **HEEL** and **TOE**: where the control is when
 at 0 and at 127, in percent of its range. A toe below the heel reverses the pedal (**Swap**),
 for a volume that closes as the pedal opens. Moving the pedal while the banner shows lets you
 try the range.
+
+## Expression pedal
+
+Some blocks are made to be played with the foot: a wah, for instance. Tell OpenRig which CC your
+expression pedal sends and these blocks follow it on their own, with nothing to learn.
+
+In **Settings** → **MIDI**, **Expression pedal** is **None** by default. Tap **Learn** and move
+the pedal, or pick the CC with the arrows. CC1 to CC3 are the usual choices; the CCs of the map
+above cannot be used.
+
+From then on, the pedal drives the pedal control of:
+
+- every such block you add to the rack;
+- every preset you load, unless the control already follows another controller.
+
+It is saved with the preset like a learned controller, heel and toe included, so you can still
+change its range or learn another controller in the block's MIDI mode. **Clear** on that control
+keeps it free: the pedal won't take it back. Changing the CC in Settings moves the blocks that
+followed the old one.
+
+### Auto on / off
+
+The block's [editor](../editor/) shows a **Pedal** card with the CC it follows and an
+**Auto on / off** switch, off by default. With it on, the block works like the wah of a Helix or
+a Boss: it turns on as soon as you move the pedal off the heel, and off once the pedal has been
+back at the heel for half a second. Leave it off for a block that should stay on.
 
 ## Clock
 
