@@ -33,13 +33,13 @@ you set once last.
 | **Wi-Fi** | Scan, join, disconnect, forget a network; turn the radio on or off; the pedalboard's IP address | [Below](#wi-fi) |
 | **Audio & system** | The audio interface, sample rate, buffer, screen rotation and Wi-Fi country of `pedalboard.txt` | [Below](#audio--system) |
 | **Display** | Light theme | [Below](#light-theme) |
-| **Scenes** | Scene edits: keep stomps and tweaks in a scene when leaving it, or discard them | [Scenes](../../using/presets/#scenes) |
+| **Scenes and presets** | Scene edits: keep stomps and tweaks in a scene when leaving it, or discard them; preset change: let delays and reverbs ring out (Spillover) or cut | [Scenes](../../using/presets/#scenes), [Spillover](../../using/presets/#spillover) |
 | **MIDI** | Devices found, channel, follow MIDI clock | [MIDI](../../using/midi/) |
 | **Network MIDI** | MIDI from a computer over the network (RTP-MIDI): on / off, session name, devices allowed or blocked | [Network MIDI](../../using/midi/#network-midi) |
 | **Remote control** | Your phone or tablet as the pedalboard's screen: on / off, password, hotspot | [Remote control](../remote/) |
 | **openrig.eu** | Link your openrig.eu account with a QR code, see what the pedalboard sent to your board, show your TONE3000 profile, unlink | [Link your pedalboard](../../using/link/) |
 | **TONE3000 Connect** | Link your TONE3000 account | [TONE3000](../../using/tone3000/#linking-your-account) |
-| **Audio interface** | The input level of your audio interface, used to calibrate neural captures | [Below](#audio-interface) |
+| **Audio interface** | The input level of your audio interface, so circuit pedals and neural captures are driven like the real gear | [Below](#audio-interface) |
 | **Processing** | How many cores the effects may use: Auto, or 1 up to the number of cores | [Below](#processing) |
 | **Hardware ›** | Opens the Hardware page: footswitches and their GPIO, tap tempo on the last one, the rotary encoder, knob encoders | [Footswitches and knob boards](../footswitches/#settings--hardware) |
 | **Backup ›** | Opens the Backup page: back up to a USB drive, restore, undo a restore | [Backup and restore](../backup/) |
@@ -106,18 +106,28 @@ The card shows on the OpenRig OS only; the desktop app has no `pedalboard.txt`.
 ## Audio interface
 
 **Input level** is the level, in dBu, at which your audio interface's input reaches its maximum
-(0 dBFS). Neural blocks with **Calibrate** on use it to drive each capture as hard as the gear it
-was made from (see [Normalize and Calibrate](../../using/neural-blocks/#normalize-and-calibrate)).
-It goes from −20 to +30 dBu in 0.5 dB steps, changes the sound at once, and is kept when you
-restart.
+(0 dBFS). OpenRig uses it so what you play hits the effects as hard as it would hit the real gear:
+
+- neural blocks with **Calibrate** on drive each capture like the gear it was made from (see
+  [Normalize and Calibrate](../../using/neural-blocks/#normalize-and-calibrate));
+- circuit pedals that model a real one, like **OR Green Drive**, **OR Black Dist** and **OR Drive**,
+  break up the way the pedal does with a guitar plugged straight in.
+
+It goes from −20 to +30 dBu in 0.5 dB steps, changes the sound at once, even on the pedals already
+playing, and is kept when you restart.
+
+It is **Not set** at first. Then neural blocks assume +12 dBu, a common value, and circuit pedals
+keep their factory voicing. **Clear** brings it back to Not set. If you used OpenRig when +12 dBu
+was the default, nothing changes: that old default loads as Not set, and a level you chose is
+kept.
 
 <Shot src={inputLevel} alt="The Audio interface card: Input level at +12.0 dBu with its minus and plus buttons, and how to find the value in the interface's specs" caption="Settings → Audio interface, at the default +12 dBu." />
 
 To find yours, look in the interface's specifications for the **maximum input level** of the
 input your guitar goes into (instrument or Hi-Z input). It is usually given in dBu; a value in dBV
-is about 2 dB lower, so add 2.2 (+9 dBV ≈ +11.2 dBu). It is given with the input gain at its
-minimum: every dB of gain you add lowers it by one, so set the gain where you want it and adjust,
-or leave the gain at minimum. If the specs don't say, keep the default, **+12 dBu**.
+is about 2 dB lower, so add 2.2 (+9 dBV ≈ +11.2 dBu). Spec sheets give it with the gain knob all
+the way down: keep the knob there, or take off what you turn it up (every dB of gain lowers the
+level by one). If the specs don't say, leave it Not set.
 
 ## Processing
 
