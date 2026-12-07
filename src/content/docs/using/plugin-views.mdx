@@ -1,11 +1,21 @@
 ---
 title: Plugin views
-description: The curve or scope above a block's controls, and what each one shows.
+description: "The curve or scope above a block's controls, and what each one shows: EQ, dynamics, delay, modulation, reverb, filter, pitch and drive."
 ---
 
+import Shot from '../../../components/Shot.astro';
+import eq from '../../../assets/shots/views-eq.png';
+import dynamics from '../../../assets/shots/views-dynamics.png';
+import delay from '../../../assets/shots/views-delay.png';
+import lfo from '../../../assets/shots/views-lfo.png';
+import reverb from '../../../assets/shots/views-reverb.png';
+import filter from '../../../assets/shots/views-filter.png';
+import pitch from '../../../assets/shots/views-pitch.png';
+import drive from '../../../assets/shots/views-drive.png';
+
 Above the controls of most blocks, the editor draws what the block does: an EQ's curve, a
-compressor's level curve, a delay's echoes, or the sound going in and out. Drag the points on it
-to set the block; the knobs follow, and turning a knob moves the drawing.
+compressor's level curve, a delay's echoes, a tremolo's wave, a reverb's decay, or the sound going
+in and out. Drag the points on it to set the block; the knobs follow, and turning a knob moves the drawing.
 
 These views are **not made plugin by plugin**. OpenRig reads them from what every LV2 plugin
 already declares: its class (EQ, compressor, delay…) and the names and units of its controls
@@ -27,6 +37,8 @@ The sound is measured only for the block shown, and only while its editor is ope
 - Behind the curve, the spectrum in and out. It is tilted by 4.5 dB per octave, so a guitar or
   pink noise reads roughly flat and a boost or cut shows plainly.
 
+<Shot src={eq} alt="The editor of C* Eq4p, a 4-band parametric EQ: its curve with points 1 and 3 boosted and 2 and 4 cut, over the spectrum, then the controls of band A" caption="A 4-band EQ: drag the points, the knobs follow." />
+
 ## Compressor, limiter and gate
 
 - **Left**: the level curve, output against input from −60 dB to 0 dB. The diagonal is "what comes in
@@ -42,6 +54,8 @@ The sound is measured only for the block shown, and only while its editor is ope
   gains.
 - The caption reads the setting: ratio and knee, a limiter's ceiling, a gate's range.
 
+<Shot src={dynamics} alt="The editor of OR Comp: the level curve with its T and R points on the left, the last seconds in and out with the gain reduction in red, and the reduction meter at -1.4 dB; the caption reads Compressor, 4.0:1, knee 6 dB" caption="OR Comp: threshold and ratio on the curve, the reduction as it happens." />
+
 ## Delay
 
 - **Right**: the echoes, drawn from the delay's time, feedback and mix: the dry sound in grey,
@@ -56,17 +70,84 @@ The sound is measured only for the block shown, and only while its editor is ope
 - With ping-pong on, the echoes alternate between two lanes: left (**L**, top) and right
   (**R**, bottom).
 
+<Shot src={delay} alt="The editor of OR Echo: the sound in on the left, then the dry hit and six echoes fading over the beats, with T on the first echo and F on the second; the caption reads Delay, 400 ms, 6 echoes" caption="OR Echo at 400 ms: T sets the time, F the feedback." />
+
+## Tremolo, chorus, phaser and auto-pan
+
+A modulation with one LFO shows its wave over one bar of the tempo, so you see at once whether
+the rate sits on the beat or drifts across it.
+
+- The wave has the plugin's shape: sine, triangle, square, saw, or a shape the plugin morphs
+  between.
+- Drag **T** across to set the rate, and **D** up and down to set the depth.
+- On a stereo plugin whose right channel runs at another phase, the right channel is drawn in
+  grey next to the left.
+- When the plugin reports where its LFO is, a cursor follows it as it plays.
+- The caption gives the rate and depth, for example "5 Hz · 50 % deep".
+
+A plugin with two LFOs (a rotary speaker), or whose rate has no unit, keeps the plain scope:
+guessing there would draw something wrong.
+
+<Shot src={lfo} alt="The editor of OR Tremolo: the sound in on the left, then a sine wave over one bar of 120 BPM with its T and D points; the caption reads Modulation, 5 Hz, 50 % deep" caption="OR Tremolo at 5 Hz: ten cycles in a bar of 120 BPM." />
+
 ## Reverb
 
-The last six seconds in and out, falling fast so each tail shows as it is, not as a meter falls.
+A reverb that gives its decay in seconds shows it as a slope: from the pre-delay at the top left
+down to −60 dB, which it reaches at the decay time (RT60).
+
+- Drag **P** across to set the pre-delay, and **T** to set the decay.
+- When the lows or highs ring longer or shorter than the mids, each gets its own grey line, with
+  its time at the end ("lows 1.7 s").
+- The caption gives the decay, the pre-delay and where the bands split, for example
+  "RT60 1.3 s · pre 4 ms · bands at 500 Hz / 5.5 kHz".
+- On the left, the last seconds in and out.
+
+A reverb whose decay has no unit in seconds shows only the last six seconds in and out, falling
+fast so each tail shows as it is, not as a meter falls.
+
+<Shot src={reverb} alt="The editor of Dragonfly Hall Reverb: the decay of the mids as a teal line from P to -60 dB at 1.3 s with its T point, and grey lines for the highs at 650 ms and the lows at 1.7 s" caption="Dragonfly Hall: the highs die first, the lows ring longest." />
+
+## Filters and wahs
+
+- The curve is the filter's response, measured on a copy of the plugin at its current settings.
+- When the plugin's cutoff is plain to read, an **F** point sits on it: drag it across to move
+  the frequency, and up and down for the resonance.
+- The caption gives both, for example "2.6 kHz · resonance 25 %".
+- Behind the curve, the spectrum in and out.
+
+A filter whose cutoff is not given in hertz keeps the measured curve, without the point.
+
+<Shot src={filter} alt="The editor of C* AutoFilter in band-pass: its measured response peaking near 2.6 kHz with the F point, over the spectrum; the caption reads Filter, 2.6 kHz, resonance 25 %" caption="C* AutoFilter: the F point moves the cutoff and the resonance." />
+
+## Pitch shifters
+
+- The six strings of a guitar in standard tuning, across a neck of frets.
+- The low string names its open note and the note it plays now.
+- The shift is a point you drag along the neck, a semitone per fret.
+- The caption names it as you would say it: "-2 st · D standard", "+5 st · fourth up",
+  "octave down".
+
+A pitch shifter whose shift OpenRig cannot read with confidence (an octaver, a detune in cents)
+keeps its knobs alone.
+
+<Shot src={pitch} alt="The editor of OR Drop on its red plate: six strings with the shift point two frets down, the low E now playing D; the caption reads Pitch, -2 st, D standard" caption="OR Drop two semitones down: D standard." />
 
 ## Amps, pedals and drives
 
 - The spectrum in and out, where the harmonics the block adds show.
 - A drive plugin also shows its tone: the curve of what it does to each frequency at its current
   settings, measured quietly on a copy of the plugin, so it shows even when you do not play. It
-  follows the knobs (the hump of the mids, the lows a tight control takes off). The caption gives
-  the peak, for example "+15 dB at 752 Hz".
+  follows the knobs (the hump of the mids, the lows a tight control takes off).
+- Its tone knobs are points on that curve, dragged up and down: **B** for bass (around 100 Hz),
+  **M** for mid (around 700 Hz), **T** for treble (around 3 kHz). A single tone knob is a **T**
+  around 1.5 kHz. The curve is measured again as you drag.
+- **Left**, a small square shows how it clips: the level out against the level in, from
+  −48 dBFS to full scale, next to a grey line for what a clean boost would do. A clean boost
+  follows the line; a fuzz bends away from it at once.
+- The caption gives the peak of the tone and where it starts to clip, for example
+  "+11 dB at 796 Hz · clips at -27 dBFS".
+
+<Shot src={drive} alt="The editor of OR Drive: the transfer curve bending under the clean line on the left, then the measured response with its B (bass) and T (tone) points over the spectrum; the caption reads Drive, +11 dB at 796 Hz, clips at -27 dBFS" caption="OR Drive: how it clips on the left, its tone on the right." />
 
 ## Stutter, slicer and rhythmic gate
 
@@ -86,9 +167,9 @@ the knobs suggest.
 
 While the audio is stopped, it shows only the beats.
 
-## Modulation and cabinets
+## Cabinets and other modulations
 
-The spectrum in and out: a cabinet's tone, or the sweep of a chorus, flanger or phaser.
+The spectrum in and out: a cabinet's tone, or the sweep of a modulation that has no LFO view.
 
 ## OpenRig FX plugins
 
