@@ -121,8 +121,10 @@ plugins show the controls their author declared, with their ranges and units.
 
 Above the controls of most LV2 plugins, a [plugin view](../plugin-views/) draws what the block
 does: an EQ's curve, a compressor's level curve, a delay's echoes, or the sound in and out.
-On a small screen (800 × 480), the view folds into a **Show / Hide** bar when it leaves too little
-room; hide it to see two rows of controls.
+The view takes the height left above the controls, after the cards at the top (settings, Trails,
+Pedal, MIDI learn): it shrinks on a small screen, and stays closed when it would leave less than
+one whole row of controls, so every knob and its value stay in sight. On a small screen
+(800 × 480), a **Hide** bar folds it away to see two rows of controls.
 
 When the controls do not all fit, they go by pages: the arrows on the right show the next or
 previous row, with the page number in between. A swipe scrolls them too.
