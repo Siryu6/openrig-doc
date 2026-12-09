@@ -1,0 +1,79 @@
+---
+title: Glossary
+description: The words these pages use, each explained in a sentence or two.
+---
+
+The words you meet on these pages, in plain English. They are in alphabetical order.
+
+## Block
+
+One effect in the [rack](../../using/rack/): an amp, a pedal, a cabinet, a reverb. Your sound is
+a chain of blocks.
+
+## Buffer and latency
+
+**Latency** is the small delay between plucking a string and hearing it; the **buffer** is the
+slice of sound the pedalboard works on at a time, and a smaller buffer means less latency.
+OpenRig's default, 128 × 2 frames at 48 kHz, adds about 5 ms each way, which most players do
+not notice.
+
+## Class compliant
+
+A USB audio interface that works as soon as you plug it in, with no driver to install. OpenRig
+needs one; most small guitar and studio interfaces are.
+
+## FRFR
+
+"Full range, flat response": a speaker made to play an amp model as it is, like a PA speaker,
+without adding the colour of a guitar amp.
+
+## GPIO
+
+The row of pins on the Raspberry Pi where you can wire your own footswitches and knobs.
+Optional: a USB MIDI foot controller does the same with nothing to wire.
+
+## HAT
+
+A small board that sits on the Raspberry Pi's pins. A sound HAT is an audio interface in that
+form, instead of a USB box.
+
+## IR (impulse response)
+
+A short sound file that records how a speaker cabinet, or a room, colours the sound. OpenRig's
+**Cabinet** and **Space** blocks play them. See
+[Amps, pedals and cabinets](../../using/neural-blocks/).
+
+## LV2
+
+A standard format for audio effects on Linux. OpenRig plays LV2 effects next to its own blocks,
+and installs more from its [plugin store](../../setup/store/).
+
+## MIDI
+
+The language music gear uses to talk to each other. A MIDI foot controller tells the pedalboard
+to change preset, recall a scene or turn a block on. See [MIDI](../../using/midi/).
+
+## NAM capture
+
+A recording of a real amp or pedal, made with Neural Amp Modeler, that the pedalboard plays
+back so it responds like the real thing. Thousands are shared on
+[TONE3000](../../using/tone3000/).
+
+## Preset
+
+A whole sound saved under a name: the chain of blocks with all their settings. See
+[Presets, scenes and setlists](../../using/presets/).
+
+## Rig
+
+A preset packed to be shared, with the list of plugins and captures it needs, so another
+pedalboard can fetch them on its own. See [Rigs on openrig.eu](../../using/rigs/).
+
+## Scene
+
+A variation of a preset, such as a clean, a rhythm and a lead sound, recalled with one switch
+without a gap in the sound. Each preset has up to 8 scenes.
+
+## Setlist
+
+Presets in the order of your songs, so one switch per song loads the right sound.

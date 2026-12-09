@@ -35,10 +35,12 @@ export default defineConfig({
 					label: 'Getting started',
 					items: [
 						{ label: 'Introduction', link: '/' },
+						{ label: 'Is OpenRig for me?', slug: 'getting-started/is-it-for-me', badge: { text: 'New', variant: 'tip' } },
 						{ label: 'What you need', slug: 'getting-started/hardware' },
 						{ label: 'Install on a Raspberry Pi 5', slug: 'getting-started/raspberry-pi' },
 						{ label: 'Install on a mini PC', slug: 'getting-started/mini-pc' },
 						{ label: 'First start', slug: 'getting-started/first-start' },
+						{ label: 'Playing live', slug: 'getting-started/playing-live', badge: { text: 'New', variant: 'tip' } },
 					],
 				},
 				{
@@ -88,6 +90,7 @@ export default defineConfig({
 						{ label: 'Troubleshooting', slug: 'help/troubleshooting' },
 						{ label: 'SSH and logs', slug: 'help/ssh' },
 						{ label: 'FAQ', slug: 'help/faq' },
+						{ label: 'Glossary', slug: 'help/glossary' },
 					],
 				},
 				{

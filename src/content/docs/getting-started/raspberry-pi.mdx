@@ -5,37 +5,56 @@ description: Write the OpenRig image to a micro SD card and boot it.
 
 import { Steps } from '@astrojs/starlight/components';
 
-The image is on [openrig.eu/download](https://openrig.eu/download), and on the
-[releases page](https://github.com/Siryu6/OpenRig/releases) on GitHub.
+You need the parts from [What you need](../hardware/), a micro SD card, and a computer
+(Windows, macOS or Linux) with a card reader. It takes about 15 minutes.
 
 <Steps>
 
-1. Download `openrig-os-<version>-rpi5.img.xz`, the latest release.
+1. **Download OpenRig.** On [openrig.eu/download](https://openrig.eu/download), take the
+   **Raspberry Pi 5** image. It is one file named `openrig-os-<version>-rpi5.img.xz`. Leave it
+   as it is: there is no need to unzip it.
 
-2. Write it to a micro SD card with [Raspberry Pi Imager](https://www.raspberrypi.com/software/):
-   **Choose OS** → **Use custom**, pick the file, and skip the OS customisation (the image
-   ignores it). [balenaEtcher](https://etcher.balena.io) works too, or on Linux:
+2. **Install Raspberry Pi Imager** on your computer. It is free, from
+   [raspberrypi.com/software](https://www.raspberrypi.com/software/).
 
-   ```bash
-   xz -dc openrig-os-<version>-rpi5.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress
-   ```
+3. **Write the card.** Put the micro SD card in your computer and open Raspberry Pi Imager:
 
-   Replace `/dev/sdX` with the card: everything on it is erased.
+   - **Device**: Raspberry Pi 5.
+   - **Operating system**: scroll down to **Use custom**, and pick the file you downloaded.
+   - **Storage**: your micro SD card. Everything on it is erased.
+   - If Imager offers to customise the settings (Wi-Fi, user name…), skip it: OpenRig does not
+     use them. You set Wi-Fi on the pedalboard itself.
 
-3. Plug in the audio interface and the screen, insert the card and power on. The Pi boots
-   straight into OpenRig.
+   Writing takes a few minutes. When Imager says it is done, take the card out.
 
-   The first boot creates the data partition over the rest of the card, so it takes a little
-   longer.
+4. **Plug everything in.** Insert the card in the Raspberry Pi, then plug in the audio
+   interface (USB) and the screen (HDMI, plus USB for touch). Plug in the power last: the Pi
+   starts on its own, straight into OpenRig.
 
-4. Plug your guitar into the first input of the interface and the first two outputs into your
-   amp, PA or headphones. Then go on with the [first start](../first-start/).
+   The first start sets up the card, so it takes a little longer than the next ones.
+
+5. **Plug in your guitar and your ears.** The guitar goes into the first input of the
+   interface. Plug headphones into the interface, or its outputs into your amp, PA or
+   speakers. Then go on with the [first start](../first-start/).
 
 </Steps>
 
+:::tip[No screen?]
+Your phone or tablet can be the screen, over Wi-Fi: see [Remote control](../../setup/remote/).
+:::
+
+:::note[On Linux, from a terminal]
+[balenaEtcher](https://etcher.balena.io) works as well as Raspberry Pi Imager. If you prefer a
+terminal, this writes the card; replace `/dev/sdX` with the card, and everything on it is erased:
+
+```bash
+xz -dc openrig-os-<version>-rpi5.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress
+```
+:::
+
 ## Changing the interface or the buffer
 
-The first USB interface (or sound HAT) is used, at 48 kHz with 128 × 2 frames. To change them,
+The first USB interface (or sound HAT) is used, at 48 kHz with a [buffer](../../help/glossary/#buffer-and-latency) of 128 × 2 frames. To change them,
 see **Settings → [Audio & system](../../setup/settings/#audio--system)**.
 
 ## Moving from an older card
