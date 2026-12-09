@@ -8,19 +8,10 @@ import { Steps } from '@astrojs/starlight/components';
 OpenRig also runs on x86_64 PCs that boot in UEFI mode and have Intel graphics: an Intel N100
 mini PC, a Lenovo ThinkCentre Tiny and the like.
 
-:::danger[Check the CPU first: AVX2 is required]
-The image is built for **x86-64-v3**: the CPU needs **AVX2 and FMA**. Intel from
-Haswell (2013) on, the N100 included, and AMD from Excavator and Zen on have them. Celerons and
-Pentiums without AVX2 (J4125, N4020, N5105, J3455…) cannot start the image. From any Linux on that
-PC (a live USB stick will do):
-
-```bash
-grep -o avx2 /proc/cpuinfo | head -1
-```
-
-It prints `avx2` if the CPU can run OpenRig, nothing otherwise. In exchange, the neural amp
-models run about 1.8 times faster than with the older instruction set. More in
-[What you need](../hardware/#x86_64-mini-pc).
+:::danger[Check the processor first]
+The image does not start on every PC: the processor needs **AVX2**. Most Intel processors from
+2013 on have it, the N100 included; many cheap Celerons and Pentiums do not. See
+[Which PCs work](#which-pcs-work) before buying.
 :::
 
 :::caution
@@ -46,10 +37,34 @@ The x86_64 image is tested in QEMU, and by some community members on their own P
 The settings file `pedalboard.txt` is on the first (EFI) partition of the disk. The kernel
 arguments are in `EFI/BOOT/grub.cfg` there.
 
+## Which PCs work
+
+Any PC that boots in UEFI mode, has **Intel graphics** and an **x86-64-v3** processor: one with
+AVX2 and FMA. The image has no AMD graphics driver yet. It erases the whole disk it is written
+to, and Secure Boot must be off. Built for these instructions, the neural amp models run about
+1.8 times faster than with the older instruction set.
+
+| Works | Does not start |
+|---|---|
+| Intel N100, N95, N200, N305; Core i3 / i5 / i7 from the 4th generation (Haswell, 2013) on | Celeron and Pentium J4125, J4105, N4020, N5105, J3455 and older Atoms |
+| AMD Ryzen (Zen), and AMD from Excavator on | Older AMD (Jaguar, Bulldozer, Piledriver) |
+
+To check a PC you already have, start any Linux on it (a live USB stick will do) and run:
+
+```bash
+grep -o avx2 /proc/cpuinfo | head -1
+```
+
+It prints `avx2` if the processor can run OpenRig, nothing otherwise.
+
+Wi-Fi works with Intel cards from the 3160 and 7260 (2014) on. The 3160, 3168, 7260, 7265, 8260
+and 8265 need 0.19.0 or later.
+
 ## Trying it without installing
 
-The release also has the app alone for desktop Linux, `openrig-<version>-linux-x86_64.tar.gz`
-(and `aarch64`). It needs JACK and lilv from the system:
+This is for **Linux only** for now: there is no app to try on Windows or macOS yet. The release
+has the app alone for desktop Linux, `openrig-<version>-linux-x86_64.tar.gz` (and `aarch64`). It
+needs JACK and lilv from the system:
 
 ```bash
 sudo apt install jackd2 liblilv-0-0

@@ -1,0 +1,94 @@
+---
+title: Playing live
+description: Take OpenRig to a rehearsal or a gig - wiring to an amp, a PA or headphones, footswitches without soldering, a box, power, and what happens if something goes wrong.
+---
+
+OpenRig can go on stage. This page covers how to wire it, how to switch sounds with your feet,
+how to carry and power it, and what happens if the power goes off.
+
+:::caution[Rehearse with it first]
+OpenRig is a young project. Before a gig, play a whole rehearsal with the rig you will use, at
+volume, and keep a backup of it (see [the last section](#before-the-gig)).
+:::
+
+## Keep the audio interface
+
+The audio interface goes to the gig too. Its jacks are the pedalboard's input and output: the
+guitar plugs into its instrument input, and its outputs go to the amp, the PA or your
+headphones. Without it, there is nowhere to plug the guitar in. (The only exception is a sound
+HAT, a sound card that sits on top of the Raspberry Pi.)
+
+## Wiring it
+
+Which blocks to use depends on where the sound goes. A neural **Amp + Cab** block, or an
+**Amp** followed by a **Cabinet**, sounds like a miked amp; the speaker of a real amp already
+does the cabinet's job.
+
+| Into | Cable from the interface's output | In the rack |
+|---|---|---|
+| **A PA or an FRFR speaker** (full range, flat response) | To a DI box or straight into the mixer's line input, or into the FRFR's input | Amp and cabinet blocks: the full sound |
+| **An amp's effects return** (FX return, power amp in) | To the FX return of the amp | An amp block, no cabinet: the amp's speaker is the cabinet |
+| **An amp's clean input** (the front of the amp) | To the amp's input, with the interface's output turned well down | Pedals and effects only: the amp does the amp |
+| **Headphones** | Into the interface's headphone output | Amp and cabinet blocks |
+
+Most guitar amps have one input. To play mono, use the interface's first output and set it to
+play both sides of the stereo effects: open **⋮** → **Routing & EQ**, split the stereo pair in
+two with the **Stereo / mono** button, and choose **L+R** on the first output. See
+[Outputs](../../setup/routing/#outputs).
+
+An interface with two outputs can feed two places at once, an amp on stage and the PA, each
+with its own EQ and limiter: see [Output EQ and limiter](../../setup/routing/#output-eq-and-limiter).
+
+## Footswitches without soldering
+
+A **USB MIDI foot controller** gives you footswitches with nothing to wire: plug it into a USB
+port of the Raspberry Pi. (A controller with a 5-pin MIDI jack goes into the MIDI input of your
+interface, if it has one.) OpenRig finds it on its own, even plugged in while it plays.
+
+OpenRig follows the MIDI map most floor units share, so a controller set up for a Line 6 Helix
+works as is. To set one up yourself, use its editor app (most have one for the phone or the
+computer):
+
+- set button 1 to send **CC49**, button 2 **CC50**, and so on up to **CC56** for 8 buttons;
+- these play the tiles of the [Live page](../../using/live/), in the mode you chose there:
+  turn blocks on and off (Stomp), recall scenes (Scenes) or load presets (Setlist);
+- an expression pedal can drive a volume or a wah: see [MIDI](../../using/midi/#learning-a-controller).
+
+The whole map is on the [MIDI](../../using/midi/#the-map) page. If you like to solder,
+footswitches can also be wired straight to the Raspberry Pi: see
+[Footswitches and knob boards](../../setup/footswitches/).
+
+## Seeing the screen
+
+On a floor, a touchscreen is easiest to read. Without one, a phone or tablet on a stand works
+too, and the pedalboard brings its own Wi-Fi when there is no network in the venue: see
+[The pedalboard's hotspot](../../setup/remote/#the-pedalboards-hotspot).
+
+## A box and power
+
+- **A box**: there is no official enclosure yet. Players fix the parts to a small pedalboard, or
+  put them in a sturdy plastic or metal case. Keep the Raspberry Pi in a case with a fan, and
+  leave air around it.
+- **Cables**: fix the USB cables so a foot cannot pull them out. A cable that comes out cuts that
+  device in the middle of a song.
+- **Power**: use the official 27 W supply on a mains socket. With a weaker supply, the Pi cuts
+  the power it gives to USB devices, and the interface or the screen can drop out. Most power
+  banks cannot give that much.
+
+## If something goes wrong
+
+- **A plugin crashes**: the pedalboard keeps playing. The dry signal plays on while the chain
+  is built again. See [What if a plugin crashes?](../../help/faq/#what-if-a-plugin-crashes)
+- **The power goes off**: nothing breaks. The system is read-only, and your chain is saved a
+  few seconds after each change. When the power comes back, the pedalboard starts again on the
+  same sound.
+- **Switching off at the end**: **⋮** → **Power off**, or just pull the plug.
+
+## Before the gig
+
+- Load your sounds into a [setlist](../../using/presets/), in the order of the songs, and put
+  the Live page in **Setlist** mode.
+- Make a [backup](../../setup/backup/) on a USB drive. A second micro SD card with OpenRig and
+  that backup on it is a cheap spare.
+- Check the **IN** meter at soundcheck: play hard, and keep it out of the red with the
+  interface's gain knob.

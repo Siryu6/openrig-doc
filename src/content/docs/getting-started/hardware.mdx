@@ -1,85 +1,118 @@
 ---
 title: What you need
-description: The hardware OpenRig runs on, and what to look for.
+description: Three ready-made shopping lists for an OpenRig pedalboard, with parts other players use and rough prices.
 ---
 
-OpenRig needs no custom board: every part is a standard one.
+OpenRig needs no special board: every part is a standard one you can buy in a music or
+electronics shop. Pick one of the three kits below, or mix them.
 
-:::caution[x86_64: the CPU needs AVX2]
-The x86_64 image is built for **x86-64-v3**: the processor needs AVX2 and FMA.
-That is any Intel CPU from Haswell (2013) on, the N100 included, and AMD from Excavator and Zen
-on. Low-power Celerons and Pentiums without AVX2 (J4125, N4020, J3455…) cannot start it. On a
-running Linux, `grep -o avx2 /proc/cpuinfo` prints `avx2` if the CPU has it: check before buying.
-The Raspberry Pi 5 is not concerned.
-:::
+Prices seen in European shops in **December 2026**. They move, so take them as a rough guide.
+The parts named here are ones players already use: the community list,
+[openrig.eu/hardware](https://openrig.eu/hardware), shows who plays with what and how they
+rate it. A word you do not know? The [glossary](../../help/glossary/) explains it.
 
-| Part | What to get |
-|---|---|
-| Computer | A **Raspberry Pi 5** (or a Pi 500), or an **x86_64 mini PC** with UEFI, Intel graphics and an **AVX2** CPU (Intel N100, Lenovo Tiny with a Core i…) |
-| Audio interface | A USB audio interface that works without a driver (class compliant), or a sound HAT on the Pi |
-| Screen | Recommended: a touchscreen. The UI is made for 1024 × 600 and up; a mouse works too. Without one, your phone or tablet is the screen: see [Remote control](../../setup/remote/) |
-| Storage | A micro SD card for the Pi, a USB stick or an SSD for a mini PC; 8 GB or more |
-| Power | For a Pi 5, the official 27 W (5 V, 5 A) supply |
-| Optional | Up to 8 footswitches and a rotary encoder on the GPIO, I2C encoder or pot boards for the knob strip, MIDI controllers over USB or DIN |
+## The one word to know: class compliant
 
-## Raspberry Pi 5
+A **class compliant** USB audio interface works as soon as you plug it in, with no driver to
+install. OpenRig needs one. Most small guitar and studio interfaces are; every interface
+named on this page is.
 
-The Pi 5 is the main target. The release images use its `PREEMPT_RT` kernel, and the neural
-engine is tuned for its ARM cores: a full A2 amp capture uses about 12 % of one core at 128
-frames. A heavy rig is spread over **all four Cortex-A76 cores**, not just one: see
-[Performance](../../setup/performance/#multi-core-dsp).
+## Budget kit: about 170 – 210 €
 
-### Power
+Your phone or tablet is the screen: the pedalboard shows its whole interface in the phone's web
+browser, over Wi-Fi (see [Remote control](../../setup/remote/)). Good for playing at home and
+trying OpenRig out.
 
-The Pi 5 gives USB devices 1.6 A only with the official **27 W** supply; with any other supply
-it limits them to 600 mA. A touchscreen and an audio interface both powered from the Pi need the
-27 W supply, or they drop out.
+| Part | Get | About |
+|---|---|---|
+| Computer | [Raspberry Pi 5](https://openrig.eu/hardware/computer/raspberry-pi-5), 4 GB | 75 – 100 € |
+| Power | The official Raspberry Pi 27 W USB-C power supply | 12 – 15 € |
+| Memory card | A micro SD card, 32 GB | 8 – 12 € |
+| Case | The official Raspberry Pi 5 case, with its fan | 10 – 15 € |
+| Audio interface | [IK Multimedia iRig USB](https://openrig.eu/hardware/audio/ik-multimedia-irig-usb): a guitar input and a headphone output | 60 – 70 € |
 
-## Audio interface
+Cheaper still:
 
-Before buying, look at the community hardware list, [openrig.eu/hardware](https://openrig.eu/hardware):
-each interface shows the boards that use it, so you see who already plays with it.
+- The **Behringer UM2** (about 30 €) should work: it is class compliant, but it is not on the
+  community list yet.
+- A **C-Media USB sound adapter** (5 – 10 €) works and is on the list. Its input is a
+  microphone input, not made for a guitar: fine to try OpenRig, not to keep.
 
-Any interface that Linux sees without a driver works; the first one found is used. It was
-tested with a Focusrite Scarlett 2i2 at 48 kHz and 128 × 2 frames, about 5 ms of buffer each
-way. Sound HATs work too: add their overlay in `extra.txt` (see
-[pedalboard.txt](../../setup/pedalboard-txt/)).
+OpenRig is tested on the 8 GB Raspberry Pi 5. The 4 GB one runs the same image and costs
+less; take the 8 GB if the gap is small where you buy.
 
-The guitar goes into the first input. The first two outputs are left and right. An interface
-with more inputs and outputs can use them all: see [Inputs and outputs](../../setup/routing/).
+## Recommended kit: about 230 – 310 €
 
-## Screen
+The budget kit plus a touchscreen, so the pedalboard is a box of its own, and an interface with
+two outputs for stereo or for an amp and a PA at once.
 
-A screen is recommended, not required: without one, your phone or tablet shows the interface
-over Wi-Fi (see [Remote control](../../setup/remote/)). Any HDMI screen works; a touchscreen makes it a pedalboard. Small 10" panels at 1024 × 600
-are a good fit. Some of them send wrong display data to the Pi: see
-[Troubleshooting](../../help/troubleshooting/) if the picture does not show.
+| Part | Get | About |
+|---|---|---|
+| Computer, power, card, case | As in the budget kit | 105 – 140 € |
+| Audio interface | [Behringer UMC204HD](https://openrig.eu/hardware/audio/behringer-umc204hd), or keep the [iRig USB](https://openrig.eu/hardware/audio/ik-multimedia-irig-usb) | 60 – 80 € |
+| Screen | A 10" HDMI touchscreen at 1024 × 600, such as the [LAFVIN 10.1" IPS](https://openrig.eu/hardware/screen/lafvin-10-1-ips-touch-screen-hdmi) | 60 – 90 € |
 
-## x86_64 mini PC
+The screen plugs into the Pi with an HDMI cable (micro HDMI on the Pi side) and a USB cable for
+touch. Small screens of this kind are sold under many names. Some send wrong display data to
+the Pi: see [Troubleshooting](../../help/troubleshooting/#wrong-resolution-or-no-picture-on-a-small-screen)
+if the picture does not show.
 
-Any UEFI PC with **Intel graphics** and an **x86-64-v3 CPU** (AVX2 and FMA, see above): the
-image has no AMD GPU driver yet, and it does not start on a CPU without AVX2. Built for these
-instructions, the neural amp models run about 1.8 times faster than before. It erases the whole
-disk it is written to. Secure Boot must be off.
+## Gig-ready kit: about 300 – 500 €
 
-Wi-Fi works with Intel cards from the 3160 and 7260 (2014) on. The 3160, 3168, 7260, 7265, 8260
-and 8265 need 0.19.0 or later.
+The recommended kit with a sturdier interface, footswitches and a box to carry it.
 
-| Works | Does not start |
-|---|---|
-| Intel N100, N95, N200, N305; Core i3 / i5 / i7 from the 4th generation (Haswell, 2013) on | Celeron and Pentium J4125, J4105, N4020, N5105, J3455 and older Atoms |
-| AMD Ryzen (Zen), and AMD from Excavator on | Older AMD (Jaguar, Bulldozer, Piledriver) |
+| Part | Get | About |
+|---|---|---|
+| Computer, power, card, case, screen | As in the recommended kit | 165 – 230 € |
+| Audio interface | [PreSonus Studio 24c](https://openrig.eu/hardware/audio/presonus-studio-24c) or Focusrite Scarlett 2i2 ([2nd generation](https://openrig.eu/hardware/audio/focusrite-scarlett-2i2-2nd-gen) on the list; the 4th, sold new today, is class compliant too) | 80 – 180 € |
+| Footswitches | A USB MIDI foot controller, such as the M-Vave Chocolate Plus (should work, not on the community list yet) | 40 – 50 € |
+| Box | A small pedalboard or a sturdy case to hold it all | 20 – 50 € |
 
-:::caution
-The x86_64 image is tested in QEMU, and by some community members on their own PCs. Reports from real mini PCs are welcome.
-:::
+How to wire it to an amp or a PA, and set up the foot controller: see
+[Playing live](../playing-live/).
 
-## Footswitches and knobs
+## Do I need the audio interface?
 
-Optional. Momentary footswitches wire between a GPIO pin and ground, with no resistor: the Pi's
-internal pull-ups are used. A rotary encoder (A, B and its push button) drives the UI like the
-arrow keys. I2C encoder boards (Adafruit, M5Stack) turn the knobs of the rack's strip, and the M5Stack 8Angle
-sets them with potentiometers. See
+Yes, always. The interface is the pedalboard's input and output: the guitar plugs into it, and
+its outputs go to your headphones, amp or PA. That is as true at a gig as at home. The only
+exception is a sound HAT, a sound card that sits on top of the Raspberry Pi (see below).
+
+Already have an interface? Most class compliant ones work: check yours on
+[openrig.eu/hardware](https://openrig.eu/hardware).
+
+## More about the parts
+
+### Raspberry Pi 5
+
+The Pi 5 (or the Pi 500, the keyboard version) is the main target. A heavy rig is spread over
+all four of its cores: see [Performance](../../setup/performance/#multi-core-dsp).
+
+The Pi 5 gives USB devices enough power only with the official **27 W** supply. With any other
+supply it limits them, and a touchscreen and an interface both powered from the Pi drop out.
+
+### Audio interface
+
+The first interface found is used. The guitar goes into the first input; the first two outputs
+are left and right. An interface with more inputs and outputs can use them all: see
+[Inputs and outputs](../../setup/routing/).
+
+Sound HATs work too. Their setup needs one line in a settings file: see
+[pedalboard.txt](../../setup/pedalboard-txt/).
+
+### Screen
+
+Any HDMI screen works, and a mouse can stand in for touch. The interface is made for 1024 × 600
+and up. Without a screen, your phone or tablet is the screen: see
+[Remote control](../../setup/remote/).
+
+### A mini PC instead of a Raspberry Pi
+
+OpenRig also runs on many x86 mini PCs and old laptops, but not all of them: the processor must
+be recent enough. Check before buying: [Install on a mini PC](../mini-pc/#which-pcs-work).
+
+### Footswitches and knobs
+
+Optional. The easy way is a USB MIDI foot controller, with nothing to wire: see
+[MIDI](../../using/midi/). If you like to solder, footswitches and a rotary encoder can also be
+wired to the Raspberry Pi, and knob boards can turn the knobs on the screen: see
 [Footswitches and knob boards](../../setup/footswitches/).
-
-Any MIDI controller works too, with nothing to wire: see [MIDI](../../using/midi/).

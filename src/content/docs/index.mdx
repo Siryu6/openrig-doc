@@ -4,10 +4,10 @@ description: Install, play and set up OpenRig, the open source guitar pedalboard
 template: splash
 hero:
   title: OpenRig documentation
-  tagline: Install, play and set up the open source guitar pedalboard you build yourself, on a Raspberry Pi 5 or an x86_64 mini PC.
+  tagline: A guitar multi-effects you put together from parts you can buy anywhere, from about 170 €. Free software, for home and stage.
   actions:
-    - text: Get started
-      link: getting-started/hardware/
+    - text: Is it for me?
+      link: getting-started/is-it-for-me/
       icon: right-arrow
     - text: Download
       link: https://openrig.eu/download
@@ -24,20 +24,26 @@ import rack from '../../assets/shots/rack.png';
 import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
 import Version from '../../components/Version.astro';
 
-OpenRig is a guitar multi-effects pedalboard that you assemble from standard parts: a
-Raspberry Pi 5 (or an x86_64 mini PC with an AVX2 CPU), a USB audio interface and a touchscreen (recommended) or simply your phone. It ships as a
-small operating system that boots straight into the pedalboard: no desktop, no login, no
-computer needed once the card is written.
+OpenRig is a guitar multi-effects pedalboard. You put it together from a few standard parts: a
+Raspberry Pi 5 (a small computer), a USB audio interface for your guitar and your ears, and a
+touchscreen, or your phone as the screen. Write OpenRig to a memory card, plug everything in,
+and it starts straight into the pedalboard. No computer is needed after that.
+
+- **What it costs**: about 170 € with your phone as the screen, 230 to 310 € with a
+  touchscreen. The software is free.
+- **How long it takes**: 15 to 30 minutes once the parts are on your desk. Nothing to solder.
+- **Home and stage**: headphones at home; an amp, a PA or an FRFR speaker on stage, with a USB
+  foot controller to switch sounds.
 
 <Shot src={rack} alt="The OpenRig rack: a pedal, an amp and a cabinet in series, then a chorus and a phaser in parallel, a hall reverb and a doubler" caption="The rack: the whole signal chain on one screen." />
 
 ## Where to start
 
 <CardGrid>
-	<LinkCard title="What you need" href="getting-started/hardware/" description="The parts, and what to look for when buying them." />
-	<LinkCard title="Install on a Raspberry Pi 5" href="getting-started/raspberry-pi/" description="Write the image to a card and boot." />
-	<LinkCard title="Tour of the screen" href="using/tour/" description="Find your way around the pages and gestures." />
-	<LinkCard title="Rigs on openrig.eu" href="using/rigs/" description="Find, install and publish rigs on openrig.eu." />
+	<LinkCard title="Is OpenRig for me?" href="getting-started/is-it-for-me/" description="Cost, setup time, skills, home or stage, and a comparison with a shop multi-effects." />
+	<LinkCard title="What you need" href="getting-started/hardware/" description="Three shopping lists, from a budget kit to a gig-ready one, with prices." />
+	<LinkCard title="Install on a Raspberry Pi 5" href="getting-started/raspberry-pi/" description="Write OpenRig to a memory card with Raspberry Pi Imager, and start it." />
+	<LinkCard title="Playing live" href="getting-started/playing-live/" description="Wire it to an amp or a PA, add footswitches, and what happens if the power goes off." />
 </CardGrid>
 
 <CardGrid>
@@ -54,21 +60,32 @@ computer needed once the card is written.
 
 ## What it does
 
-- **Amps, pedals and cabinets** from [Neural Amp Modeler](https://www.neuralampmodeler.com)
-  captures and impulse responses, as built-in blocks.
+- **Amps, pedals and cabinets**: captures of real amps and pedals made with
+  [Neural Amp Modeler](https://www.neuralampmodeler.com), and impulse responses of cabinets,
+  as built-in blocks.
+- **TONE3000**: browse and download thousands of captures from
+  [tone3000.com](https://www.tone3000.com) on the pedalboard itself.
+- **Effects**: OpenRig's own effects come installed, and a store adds more from the screen.
+- **Live**: presets with 8 scenes each, setlists, a stomp mode, tap tempo, a tuner and a
+  looper, played from the screen, footswitches or MIDI.
+- **Rigs**: sounds shared, installed and published from the pedal on
+  [openrig.eu](https://openrig.eu/rigs), or exported to a file or a USB drive.
+- **Your phone as a screen**: the whole interface in the phone's browser, over Wi-Fi.
+
+New words are explained in the [glossary](help/glossary/).
+
+## Under the hood
+
+For the curious; none of this is needed to play.
+
 - **Multi-core DSP**: a heavy rig is spread over all four Cortex-A76 cores of the Pi 5, split
   branches and pipeline stages each on their core, with no added latency and the same sound.
 - **LV2 effects**: LV2 plugins built for the board (ZAM, x42, Calf, LSP, CAPS…), and a store to
-  install more from the screen.
-- **TONE3000**: browse and download captures from [tone3000.com](https://www.tone3000.com)
-  on the pedalboard itself.
-- **Live**: presets with 8 scenes each, setlists, a stomp mode, tap tempo, a tuner and a
-  looper, played from the screen, footswitches or MIDI.
-- **Rigs**: presets shared, installed and published from the pedal on
-  [openrig.eu](https://openrig.eu/rigs), or exported to a file or a USB drive.
+  install more.
 - **An appliance**: a read-only system with a real-time kernel and signed updates that roll
-  back if something goes wrong. Audio interface, buffer and screen rotation are set from the
-  screen, and a plugin that crashes is caught while the dry signal plays on.
+  back if something goes wrong. A plugin that crashes is caught while the dry signal plays on.
+- **x86_64 mini PCs** with an AVX2 processor run it too: see
+  [Install on a mini PC](getting-started/mini-pc/).
 
 :::note[A young project]
 OpenRig is at version <Version />. The Raspberry Pi 5 image runs on a Pi 5 (8 GB) with a Focusrite
