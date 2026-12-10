@@ -1,6 +1,6 @@
 ---
-title: Tuner and looper
-description: A tuner down to 38 Hz, and a stereo looper after the effects, with a click, multiply, half speed and saved loops.
+title: Tuner, metronome and looper
+description: A tuner down to 38 Hz, a metronome on any page, and a stereo looper after the effects, with a click, multiply, half speed and saved loops.
 ---
 
 import Shot from '../../../components/Shot.astro';
@@ -24,6 +24,28 @@ Open it from the **Tuner** tab, by holding the tap footswitch, or with MIDI CC68
 With a [rotary encoder](../encoder/), a press on **Mute while tuning**
 toggles it. On **Reference**, press, turn to change it by 1 Hz per click, then press to keep it
 or hold to go back.
+
+## Metronome
+
+The metronome clicks along with the pedalboard's tempo, on any page, whether the looper is used
+or not. Touch the metronome key in the top bar, left of the tabs, to open its panel:
+
+- **On / off** starts or stops it. The beat lights show where you are in the bar.
+- **Tempo**: − / + and **TAP**. It is the same tempo as the [Live page](../live/), the tap
+  footswitch, the preset's tempo and MIDI CC64, and it follows the [MIDI clock](../midi/) when
+  one is received. A tap lands the click on your foot; a MIDI Start makes the next click the
+  first beat of a bar.
+- **Beats per bar**: 1 to 12. The first beat of the bar is higher and louder; 1 means no accent.
+- **Level**: the volume of the click.
+
+The key in the top bar lights while the metronome runs, and flashes on each beat (amber on the
+first one). The click is heard on the main mix and is never recorded in a loop. While the
+looper plays its own click or count-in, the metronome steps aside, so you never hear two clicks.
+
+To switch it without opening the panel: MIDI CC70 (0–63 off, 64–127 on), or `m` on a USB
+keyboard. With a [rotary encoder](../encoder/), hold on a page and pick **Click** in the page
+switcher. The beats per bar and the level are kept with the session; the metronome itself is
+always off when the pedalboard starts.
 
 ## Looper
 
