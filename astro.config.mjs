@@ -56,7 +56,7 @@ export default defineConfig({
 						{ label: 'Rig files', slug: 'using/rig-files' },
 						{ label: 'Live page and footswitches', slug: 'using/live' },
 						{ label: 'Playing with the encoder', slug: 'using/encoder' },
-						{ label: 'Tuner and looper', slug: 'using/tuner-looper' },
+						{ label: 'Tuner, metronome and looper', slug: 'using/tuner-looper' },
 						{ label: 'MIDI', slug: 'using/midi' },
 					],
 				},
