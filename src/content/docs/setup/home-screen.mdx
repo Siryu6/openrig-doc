@@ -1,0 +1,70 @@
+---
+title: Install the Editor on your phone
+description: Put the remote control on your phone's home screen so it opens your pedalboard directly, at home and on stage.
+---
+
+Once the [remote control](../remote/) is on, you can put it on your phone's home screen like an
+app. Tap the icon and you land on your pedalboard, whatever address your router gave it today,
+and on stage through the pedalboard's own hotspot. No Internet needed, no app store, and no
+screen needed on the pedalboard.
+
+## Your pedalboard's name
+
+Each pedalboard has its own name on the network: **openrig-xxxx.local**, where `xxxx` are the same
+four characters as its hotspot, **OpenRig-XXXX**. A pedalboard with hotspot `OpenRig-3F2A` is
+**http://openrig-3f2a.local**. Two pedalboards on the same network have two names.
+
+That name keeps working when the pedalboard gets a new address, and it also works on the
+pedalboard's hotspot. So the trick is simple: add the Editor to your home screen **from the
+name**, not from an address like `192.168.1.23`.
+
+The name is shown in **Settings** → **Remote control** and on the **Status** page of the remote
+control. If you opened the remote control by its address, a banner offers to switch to the name:
+tap **Open openrig-xxxx.local** and sign in again there.
+
+## iPhone and iPad
+
+1. In Safari (or Chrome), open **http://openrig-xxxx.local** and sign in.
+2. Tap **Share** (the square with an arrow), then **Add to Home Screen**, then **Add**.
+
+The OpenRig icon opens the remote control on its own, without the address bar. The first time
+you use Chrome for this, iOS asks to let it find devices on your local network: allow it.
+
+## Android
+
+1. In Chrome, open **http://openrig-xxxx.local** and sign in.
+2. Open the menu **⋮**, then **Add to Home screen**, then **Add**.
+
+The OpenRig icon opens the remote control in a Chrome tab. Android only makes a full app out of
+sites served over HTTPS, which a pedalboard on your local network is not; the
+[full screen button](../remote/#full-screen) hides the bars once it is open.
+
+### Android 11 and older
+
+Older Android versions cannot find `.local` names on a home network: the banner does not show up,
+and the name does not open. Two ways around it:
+
+- At home, add the page from the pedalboard's address (`http://192.168.1.23`, as shown in
+  **Settings** → **Remote control**). Ask your router to always give the pedalboard the same
+  address (often called a DHCP reservation), or the icon stops working when it changes.
+- On stage, use the hotspot: the name and **http://10.42.0.1** both work there, on every phone.
+
+## On stage: the hotspot
+
+At a gig there is usually no network you can trust. The pedalboard starts its own Wi-Fi,
+**OpenRig-XXXX**, when it finds no network (see [the hotspot](../remote/#the-pedalboards-hotspot)).
+Join it on your phone (the key is the remote control password), then tap the OpenRig icon: the
+name works on the hotspot too, so it is the same icon as at home.
+
+## When the icon shows an error
+
+The phone shows its own "cannot open the page" screen when it cannot reach the pedalboard: the
+page lives on the pedalboard, so nothing can be shown while it is off or on another network.
+Check that:
+
+- the pedalboard is on and started (the remote control needs a password set);
+- your phone is on the same Wi-Fi as the pedalboard, or on its hotspot **OpenRig-XXXX**;
+- no VPN is on (Android does not look up `.local` names through a VPN).
+
+If the name still does not open, use the address from **Settings** → **Remote control**, or
+**http://10.42.0.1** on the hotspot.
