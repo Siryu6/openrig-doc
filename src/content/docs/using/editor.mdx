@@ -68,8 +68,8 @@ says how many are saved, and how many the plugin ships (its factory settings).
 <Shot src={settings} alt="The editor of a Cabinet block with its Settings line: 4 saved, and the Save and Load buttons" caption="The Settings line, under the model." />
 
 - **Save**: type a name on the on-screen keyboard, then tap **Save**. It keeps the values of the
-  controls, and the model or files the block loads. A saved setting with the same name is
-  replaced.
+  controls, the model or files the block loads, and what an LV2 plugin keeps besides its controls
+  (the model TooB ML has loaded, for instance). A saved setting with the same name is replaced.
 - **Load**: the list of settings. Tap one to load it.
 
 <Shot src={settingsList} alt="The Settings list of a Cabinet block: four saved settings, each with a pencil and a bin" caption="Your saved settings come first, marked SAVED, then the plugin's factory ones." />
@@ -84,8 +84,8 @@ In the list:
 A setting is kept for every block of the same plugin, and survives updates of the plugin.
 Loading one changes the block like turning its knobs: it changes the current
 [scene](../presets/#scenes), and you save the preset to keep it there. Controls that follow the
-tempo keep the tempo. A setting that loads another model takes a moment; the others apply at
-once, with no gap in the sound.
+tempo keep the tempo. A setting that loads another model, or gives a plugin back what it kept,
+takes a moment; the others apply at once, with no gap in the sound.
 
 Settings are in [backups](../../setup/backup/), with the presets. A [rig](../rigs/) does not need
 them: it carries the values of its blocks.
