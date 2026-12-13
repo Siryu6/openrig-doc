@@ -51,6 +51,11 @@ or `display_rotation` to 90, 180 or 270 in [pedalboard.txt](../../setup/pedalboa
    and pick yours. Over [SSH](../ssh/), `cat /proc/asound/cards` lists them too: `audio_device` in
    `pedalboard.txt` takes the name in brackets.
 3. `tail -f /var/log/messages` shows why the audio server does not start.
+4. With a sound HAT, `ALSA: poll time out` in that log means the HAT's mixer sends nothing
+   anywhere. OpenRig sets the Raspberry Pi Codec Zero up on its own (AUX IN in, headphones
+   out). For another HAT, set its inputs and outputs over [SSH](../ssh/) with
+   `amixer -c <card> sset <control> <value>`, then run `alsactl store`: the settings come back
+   at every start.
 
 Without an interface, the audio server waits for one: plugging it in later works.
 
@@ -65,7 +70,9 @@ lost after it. Over [SSH](../ssh/):
    output 3 is wired. `jack_lsp -c` shows the live connections.
 2. Many multi-channel cards and HATs have a volume or mute control per channel that starts at
    zero. `amixer -c <card> contents` lists them (the card number comes from
-   `cat /proc/asound/cards`).
+   `cat /proc/asound/cards`), and `amixer -c <card> sset <control> <value>` changes one.
+   OpenRig keeps what you change when you power it off from the menu; `alsactl store` keeps it
+   right away.
 3. To test the card without OpenRig: `killall jackd; speaker-test -D hw:<card> -c 8 -t wav`
    plays a voice on each channel. The audio server starts again once the test ends (Ctrl+C).
 
