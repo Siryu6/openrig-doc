@@ -80,6 +80,7 @@ export default defineConfig({
 						{ label: 'Plugin store', slug: 'setup/store' },
 						{ label: 'LV2 plugins', slug: 'setup/lv2' },
 						{ label: 'Remote control', slug: 'setup/remote' },
+						{ label: 'Editor on your phone', slug: 'setup/home-screen', badge: { text: 'New', variant: 'tip' } },
 						{ label: 'pedalboard.txt', slug: 'setup/pedalboard-txt' },
 						{ label: 'Performance', slug: 'setup/performance' },
 					],
