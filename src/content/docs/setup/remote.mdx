@@ -8,8 +8,8 @@ import editor from '../../../assets/shots/remote-editor.png';
 import live from '../../../assets/shots/remote-live.png';
 
 Use your phone or tablet as the pedalboard's screen: open its address in a web browser, sign in,
-and play. Nothing to install. A pedalboard built without a touchscreen uses it as its only
-screen; one with a touchscreen gets a second one, in your hand.
+and play. Nothing to install. A pedalboard built without a display uses it as its only
+screen; one with a touchscreen or a monitor gets a second one, in your hand.
 
 :::tip[What you need]
 - A Raspberry Pi 5 or a PC running OpenRig (see [What you need](../../getting-started/hardware/)).
@@ -74,15 +74,20 @@ To open it with one tap next time, [put it on your phone's home screen](../home-
 
 ## Which screen shows the pedalboard
 
-With a remote control password and no touchscreen (no display, or a monitor without touch),
-the pedalboard's screens are for your phone or tablet, and a connected monitor keeps the
-OpenRig logo. `display` in `pedalboard.txt` chooses by hand:
+Any display you plug in shows the pedalboard's screens, a touchscreen or a plain monitor. On a
+monitor without touch, use a USB keyboard and mouse, footswitches or MIDI, or the **Live** page
+of the remote control, which works next to it. The **Editor** is for a pedalboard with no
+display at all: with a remote control password set and nothing plugged in, the screens are for
+your phone or tablet.
+
+The pedalboard chooses when it starts: plug the monitor in before, or restart it.
+`display` in `pedalboard.txt` chooses by hand:
 
 | `display` | |
 |---|---|
-| `auto` (default) | The touchscreen if there is one, else your phone or tablet (with a password set) |
-| `screen` | Always the touchscreen |
-| `remote` | Always your phone or tablet |
+| `auto` (default) | The display if one is plugged in, else your phone or tablet (with a password set) |
+| `screen` | Always the display |
+| `remote` | Always your phone or tablet; a plugged-in display keeps the OpenRig logo |
 
 ## The pedalboard's hotspot
 
