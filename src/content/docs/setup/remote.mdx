@@ -76,18 +76,22 @@ To open it with one tap next time, [put it on your phone's home screen](../home-
 
 Any display you plug in shows the pedalboard's screens, a touchscreen or a plain monitor. On a
 monitor without touch, use a USB keyboard and mouse, footswitches or MIDI, or the **Live** page
-of the remote control, which works next to it. The **Editor** is for a pedalboard with no
-display at all: with a remote control password set and nothing plugged in, the screens are for
-your phone or tablet.
+of the remote control, which works next to it.
 
-The pedalboard chooses when it starts: plug the monitor in before, or restart it.
+With nothing plugged in, the pedalboard runs **headless**: its screens are drawn in memory and
+streamed to the **Editor** in your browser. Footswitches, the encoder and MIDI work as usual,
+and the Editor shows what they change. Without a remote control password nobody can see the
+screens, but the pedalboard still plays: set one to reach it from your phone.
+
+A monitor plugged in later takes over by itself within a few seconds (the sound stops for a
+moment while the pedalboard switches). Unplugging one changes nothing until the next start.
 `display` in `pedalboard.txt` chooses by hand:
 
 | `display` | |
 |---|---|
-| `auto` (default) | The display if one is plugged in, else your phone or tablet (with a password set) |
-| `screen` | Always the display |
-| `remote` | Always your phone or tablet; a plugged-in display keeps the OpenRig logo |
+| `auto` (default) | The display if one is plugged in, else headless |
+| `screen` | The display; headless only while none can be used |
+| `remote` | Always headless, streamed to your phone or tablet; a plugged-in display keeps the OpenRig logo |
 
 ## The pedalboard's hotspot
 
