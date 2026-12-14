@@ -8,6 +8,7 @@ import Clip from '../../../components/Clip.astro';
 import stomp from '../../../assets/shots/live-stomp.png';
 import stompPicker from '../../../assets/shots/live-stomp-picker.png';
 import scenes from '../../../assets/shots/live-scenes.png';
+import scenesEdit from '../../../assets/shots/live-scenes-edit.png';
 import setlist from '../../../assets/shots/live-setlist.png';
 
 The **Live** page is made for playing: big tiles, one per footswitch, the preset and scene in
@@ -47,12 +48,34 @@ touch changes the same control while you hold it, the release leaves the new val
 
 ## Scenes
 
-<Shot src={scenes} alt="Scenes mode: Rhythm, Lead and Clean, scenes 4 to 8 empty" caption="Scenes: the current one is lit in amber. Rename names it." />
+<Shot src={scenes} alt="Scenes mode: Rhythm, Lead and Clean, scenes 4 to 8 empty" caption="Scenes: the current one is lit in amber." />
 
-Each switch recalls a scene of the preset; **Rename** names the current one. A small amber dot
-next to the scene name means the scene has edits that are not saved, and **Save** stores them in
-the preset. How scenes work, and what happens to your edits when you leave one: see
-[Scenes](../presets/#scenes).
+Each switch recalls a scene of the preset. A small amber dot next to the scene name means the
+scene has edits that are not saved, and **Save** stores them in the preset. How scenes work, and
+what happens to your edits when you leave one: see [Scenes](../presets/#scenes).
+
+### Rename, move, copy and clear scenes
+
+<Shot src={scenesEdit} alt="Edit mode: scene 3, Clean, open with Rename, Move, Copy and Clear" caption="Edit, then tap a scene: what to do with it." />
+
+Tap **Edit**, then a scene:
+
+- **Rename** names it, with the on-screen keyboard.
+- **Move** puts it on another switch: tap where it goes. On an empty switch it just changes
+  place. On another scene it takes that switch, and the scenes in between shift by one. Say your
+  cleans are on 1 and 2, your leads on 3 and 4, and a new clean scene landed on 5: move it onto
+  3, and the leads step over to 4 and 5.
+- **Copy** puts a copy of it on another switch, name included, to start a variation: tap where
+  it goes. The scene you are playing is copied as you hear it.
+- **Clear** empties it. The scene you are playing cannot be cleared: switch to another one
+  first.
+
+**Done** goes back to playing. Your footswitches and MIDI keep working the whole time; only taps
+on the tiles edit. A switch always plays what sits on it: after a move, switch 3 plays the scene
+now on 3. The scene you are playing keeps playing while it moves.
+
+These are changes to the preset, like a rename: **Save** lights up, and they are kept once you
+save. Load the preset again without saving and the scenes are back where they were.
 
 ## Setlist
 
