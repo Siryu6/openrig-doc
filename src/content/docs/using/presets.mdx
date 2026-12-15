@@ -10,6 +10,7 @@ import slots from '../../../assets/shots/slots.png';
 import keyboard from '../../../assets/shots/keyboard.png';
 import scenesCard from '../../../assets/shots/settings-scenes.png';
 import rackSave from '../../../assets/shots/rack-save.png';
+import switchUndo from '../../../assets/shots/preset-switch-undo.png';
 
 OpenRig has three levels, as on most floor units:
 
@@ -51,6 +52,19 @@ hold to open the page switcher, then turn to **Save**.
 
 You do not lose anything by not saving: the current chain is kept across restarts. Saving is
 how you go back to a sound later.
+
+### Switching with unsaved edits
+
+Loading another preset never stops to ask, whether you tap it, step on a footswitch, send a MIDI
+Program Change or pick a setlist slot: on stage the next sound has to come at once. That is
+what a Helix, a Quad Cortex or a Boss GT unit do too. The edits you had not saved are dropped,
+and a message at the bottom of the screen says so, with an **Undo** button.
+
+<Shot src={switchUndo} alt="Lead loaded, with the message Edits to Clean Crunch discarded and an Undo button" caption="After a switch: Undo brings the edits back." />
+
+**Undo**, within its 8 seconds, loads the preset you left with its edits, still unsaved, so you
+can save them now. Only the last switch can be undone, and only before you change the new
+preset.
 
 A preset keeps the settings of an [LV2 plugin](../../setup/lv2/) by the name of each control,
 so an update of the plugin that adds or reorders controls keeps your sound. A preset that uses
