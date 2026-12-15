@@ -31,7 +31,7 @@ you set once last.
 | Card | What it sets | More |
 |---|---|---|
 | **Wi-Fi** | Scan, join, disconnect, forget a network; turn the radio on or off; the pedalboard's IP address | [Below](#wi-fi) |
-| **Audio & system** | The audio interface, sample rate, buffer, screen rotation and Wi-Fi country of `pedalboard.txt` | [Below](#audio--system) |
+| **Audio & system** | The audio interface, sample rate, buffer, screen rotation and zoom, and Wi-Fi country of `pedalboard.txt` | [Below](#audio--system) |
 | **Display** | Light theme | [Below](#light-theme) |
 | **Scenes and presets** | Scene edits: keep stomps and tweaks in a scene when leaving it, or discard them; preset change: let delays and reverbs ring out (Spillover) or cut | [Scenes](../../using/presets/#scenes), [Spillover](../../using/presets/#spillover) |
 | **MIDI** | Devices found, channel, expression pedal, follow MIDI clock | [MIDI](../../using/midi/) |
@@ -88,20 +88,46 @@ card out:
 | **Buffer** | 16 to 1024 frames per period |
 | **Periods** | 2, 3 or 4 |
 | **Screen rotation** | 0°, 90°, 180° or 270°, side by side |
+| **Screen zoom** | 100, 115, 130, 150 or 200 %, as far as your screen has room: [below](#screen-zoom) |
 | **Wi-Fi country** | A list: Default, or a country, for the channels allowed there |
 
 **Interface** and **Wi-Fi country** show their value with a **›**: tap one to open the list of
 choices, with the current one checked, and tap another. An interface chosen before and now
-unplugged shows as *(not found)*. Sample rate, buffer and periods have **−** and **+**.
+unplugged shows as *(not found)*. Sample rate, buffer, periods and zoom have **−** and **+**.
 
 <Shot src={picker} alt="The Wi-Fi country list open over Audio & system: ES · Spain, FI · Finland, FR · France checked, GB · United Kingdom, GR · Greece, HU · Hungary" caption="The Wi-Fi country list, the current country checked." />
 
 The card shows the latency of the buffer as you step through the values. Nothing changes until
 you tap **Apply** (**Cancel** goes back): the audio settings restart the audio for a moment, a
-new rotation turns the screen at once, and the Wi-Fi country applies at the next restart. The
-file keeps your comments, and a wrong value can still be fixed from a computer.
+new rotation turns the screen at once, a new zoom shows without touching the sound, and the
+Wi-Fi country applies at the next restart. The file keeps your comments, and a wrong value can
+still be fixed from a computer.
 
 The card shows on the OpenRig OS only; the desktop app has no `pedalboard.txt`.
+
+### Screen zoom
+
+Hard to read from where you stand? **Screen zoom** makes the whole screen larger: text, icons,
+knobs and buttons together. The pages need 800 × 480 of room once enlarged, so the largest zoom
+depends on your screen:
+
+| Screen | Up to |
+|---|---|
+| 800 × 480 | 100 %: no room to zoom |
+| 1024 × 600 | 115 % (125 % from `pedalboard.txt`) |
+| 1280 × 720, such as the Touch Display 2 | 150 % |
+| 1920 × 1080 and up | 200 % |
+
+In portrait the width is what counts: 720 pixels leave no room to zoom, 1080 go up to 130 %.
+For a value in between, set `display_zoom` in [pedalboard.txt](../pedalboard-txt/), up to 300.
+When the value set is too large for your screen, the card shows it with the one in use, such as
+*200 % → 125 %*.
+
+Without a screen, the zoom also applies to the [remote control](../remote/)'s Editor, as far as
+the browser's window has room.
+
+The desktop app follows your desktop's scale. To set another one, start it with
+`SLINT_SCALE_FACTOR=1.3 ./pedalboard`.
 
 ## Audio interface
 
