@@ -9,6 +9,7 @@ import setlists from '../../../assets/shots/setlists.png';
 import slots from '../../../assets/shots/slots.png';
 import keyboard from '../../../assets/shots/keyboard.png';
 import scenesCard from '../../../assets/shots/settings-scenes.png';
+import rackSave from '../../../assets/shots/rack-save.png';
 
 OpenRig has three levels, as on most floor units:
 
@@ -35,6 +36,18 @@ The **Presets** page lists your presets. Tap one to load it; the one playing is 
 
 With a [rotary encoder](../encoder/), turn to pick a preset and press
 to load it.
+
+### Saving from the rack
+
+You do not have to go to the Presets page to keep a tweak. The **Save** key in the top bar, next
+to the preset name, sits on the Rack and in a block's editor. It lights up amber as soon as the
+chain differs from the saved preset, and is greyed when there is nothing to save. A tap writes
+the edits into the current preset, the same as **Save** on the Presets page.
+
+<Shot src={rackSave} alt="The rack with the Save key lit next to the preset name Clean Crunch" caption="Save in the top bar: lit when the preset has edits to save." />
+
+With no preset loaded yet, the key opens the Presets page and asks for a name. With an encoder,
+hold to open the page switcher, then turn to **Save**.
 
 You do not lose anything by not saving: the current chain is kept across restarts. Saving is
 how you go back to a sound later.
