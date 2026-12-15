@@ -24,6 +24,10 @@ periods=2
 # Screen rotation in degrees: 0, 90, 180 or 270
 display_rotation=0
 
+# Size of everything on the screen, in percent: 100 to 300, e.g. 130 for
+# text and buttons 30 % larger
+display_zoom=100
+
 # Wi-Fi country, two letters (FR, DE, US...): opens the channels allowed there
 wifi_country=
 ```
@@ -34,6 +38,7 @@ wifi_country=
 | `sample_rate` | `48000` | In Hz. Keep 48 kHz for neural captures |
 | `period`, `periods` | `128`, `2` | The audio buffer. 128 × 2 at 48 kHz adds about 5 ms each way; 256 if you hear clicks |
 | `display_rotation` | `0` | 0, 90, 180 or 270 |
+| `display_zoom` | `100` | The size of everything on the screen, 100 to 300 %. A zoom too large for your screen is brought down to [what fits](../settings/#screen-zoom) |
 | `display` | `auto` | Where the screens are: `auto`, `screen`, or `remote` (headless: streamed to the Editor in your browser; see [Remote control](../remote/#which-screen-shows-the-pedalboard)) |
 | `wifi_country` | empty | Two letters (`FR`, `US`…) |
 | `remote_password` | empty (off) | The [remote control](../remote/) password, 8 to 63 characters, also the hotspot's key; `off` turns it off |
