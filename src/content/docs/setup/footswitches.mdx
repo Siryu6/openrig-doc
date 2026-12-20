@@ -95,7 +95,11 @@ knobs, one encoder per field:
 
 Wire SDA to GPIO 2 (pin 3), SCL to GPIO 3 (pin 5), and power and ground. Several boards of the
 same kind chain on the bus, and their encoders count in address order. The image turns the I2C
-bus on.
+bus on and lets the app open it.
+
+If the boards do not answer, check the wiring first: SDA and SCL not swapped, the board powered
+at 3.3 V and the ground shared. A line held low shows as `SDA stuck at low` in the kernel log
+(`pedalboard-report` or `dmesg` over [SSH](../../help/ssh/)).
 
 | Encoder | Turn | Press | Hold |
 |---|---|---|---|
