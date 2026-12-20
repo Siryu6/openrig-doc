@@ -24,7 +24,7 @@ HeadRush, a Quad Cortex, a Boss) works as is.
 | CC0 *n* | Bank: the next PC loads preset *n* × 128 + PC |
 | CC32 0 | Leave the setlist |
 | CC32 *n* | Load setlist *n* (setlists sorted by name) |
-| CC49 – CC56 | Footswitches 1 to 8, in the current Live mode. A momentary stomp switch is down at 64 – 127 and up at 0 – 63 |
+| CC49 – CC56 | Footswitches 1 to 8, in the current Live mode. Each message is a press (see [Switches that send a release](#switches-that-send-a-release)). A momentary stomp switch is down at 64 – 127 and up at 0 – 63 |
 | CC57 | Move around the screen, like turning the encoder (a knob in relative mode, see below) |
 | CC58 | Like the encoder's button: a short press selects, holding goes back |
 | CC60 | Looper: 0–63 overdub, 64–127 record |
@@ -40,6 +40,14 @@ HeadRush, a Quad Cortex, a Boss) works as is.
 
 Loading the preset already playing does nothing, so a controller that sends its PC again does
 not cut the tails.
+
+### Switches that send a release
+
+Like a Helix, the pedalboard takes any message on CC49–56 as a press, which suits controllers
+that send one message per press. Some controllers send 127 when the switch goes down and 0 when
+it comes back up: the release would then toggle the block back off. Turn on **Switches send a
+release** in **Settings** → **MIDI** and a 0 is a release: a latching switch ignores it, a
+momentary one lets go.
 
 ## Moving around the screen from the controller
 
