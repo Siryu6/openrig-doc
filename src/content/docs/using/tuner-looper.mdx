@@ -1,6 +1,6 @@
 ---
 title: Tuner, metronome and looper
-description: A tuner down to 38 Hz, a metronome on any page, and a stereo looper after the effects, with a click, multiply, half speed and saved loops.
+description: A tuner down to 38 Hz, a metronome on any page, and a four-track stereo looper after the effects, with a click, multiply, half speed and saved loops.
 ---
 
 import Shot from '../../../components/Shot.astro';
@@ -57,32 +57,58 @@ always off when the pedalboard starts.
 
 The looper records what comes out of the effects, in stereo, up to 3 minutes (90 seconds when the
 audio runs at 96 kHz). It plays on the
-main mix only, not on the [sends](../../setup/routing/#send-and-return-blocks).
+main mix only, not on the [sends](../../setup/routing/#send-and-return-blocks). It has four
+[tracks](#tracks) that play in time with each other; the buttons act on the selected one.
 
 | Button | What it does |
 |---|---|
 | **Record** | Starts recording; pressing **Play** ends the loop and plays it (with a fixed **Length**, the loop ends by itself) |
 | **Overdub** | Records a new layer over the loop |
-| **Play** / **Stop** | Plays or stops the loop |
+| **Play** / **Stop** | Plays or stops the loop. Pressed again, they play or stop every track |
 | **Undo** | Takes the last layer off. Press again to go further back |
 | **Redo** | Puts back the last layer you undid. It works until you start a new overdub, record a new loop, clear or load one |
-| **Clear** | Erases the loop |
+| **Clear track** / **Clear all** | Erases the selected track. On an empty track, the key reads **Clear all** and erases every track |
 | **Loop ×2** | Doubles the loop: it plays twice, and later overdubs span the whole longer loop. Press again for ×4, as long as it fits in the longest loop |
 | **½ Speed** | Plays the loop at half speed, an octave down. Press again for full speed |
 | **Loops** | Saves the loop, or loads one saved before: see [Saved loops](#saved-loops) |
 
-The slider sets the loop's volume.
+The slider sets the volume of the selected track.
 
 ### What the screen shows
 
-The top of the page shows the state (**RECORDING**, **PLAYING**, **COUNT-IN**…), the number of
-bars and layers, and where the loop is:
+The top of the page shows the state of the selected track (**RECORDING**, **PLAYING**,
+**COUNT-IN**…) and its number, the number of bars and layers, and where the loop is:
 
 - the **bar** being played, large, out of the bars of the loop (**3 / 4**), with a LED per beat
   and the time in small type. A loop that is not on the bar grid (recorded without quantize)
   shows the time large instead;
 - the **waveform** of the loop, with a line on each bar and the playhead moving over it. It fills
   in as you record, and an overdub shows as you play it.
+
+Below come the four tracks, one row each: its number, its state, its waveform, **M** to mute it
+and its volume. The selected track is framed.
+
+### Tracks
+
+Four tracks, as on a Boss RC-505: a riff on the first, a bass line on the second, a lead
+on the third. To pick one, touch its row, or use **Track** − / + at the bottom of the page.
+Record, Overdub, Play, Stop, Undo, Redo, Clear, Loop ×2 and the slider act on the selected track.
+
+- **The first loop sets the length.** Every other track lasts a whole number of these loops
+  (one, two, four…) and stays in time with it. A track recorded while others play starts at once
+  (on the next bar line with Quantize or the count-in); when you end it, it carries on to the end
+  of the loop it is in, the rest left silent. End it just after the line and it ends on that line.
+  With a **Length** in bars, it counts the bars, then goes on the same way.
+- **Play** on a stopped track waits for the start of the next loop, so it comes in on the beat.
+  The track shows **CUED** meanwhile. With nothing else playing, it starts at once.
+- **Play** pressed again on a playing track starts all the others; **Stop** pressed again on a
+  stopped track stops them all.
+- **One track records at a time.** Recording or overdubbing on another track ends the overdub
+  running, which plays on.
+- **M** mutes a track: it goes on playing, silent, so it comes back in time.
+- **Clear all** (Clear on an empty track) erases every track. With every track erased, the next
+  loop sets a new length.
+- **½ Speed** acts on every track. It waits until the tracks recorded after the first are done.
 
 ### Tempo, length, click, count-in and quantize
 
@@ -138,9 +164,10 @@ full speed.
 
 **Loops** opens the list of saved loops:
 
-- **Save loop** saves the loop as it sounds, all layers mixed, under a name typed on the
-  on-screen keyboard (the date and time when left empty). Finish an overdub before saving.
-- **Load** replaces the loop with a saved one, stopped and ready to play, on its bars. A loop
+- **Save loop** saves all the tracks, each with its volume and mute, under a name typed on
+  the on-screen keyboard (the date and time when left empty). Finish recording before saving.
+- **Load** replaces every track with a saved loop, stopped and ready to play, on its bars and
+  its tracks. A loop
   saved at another sample rate is converted. A file longer than the longest loop is
   refused, with its length.
 - The bin deletes one, after a confirmation. To rename a loop, save it again under the new name
@@ -149,7 +176,9 @@ full speed.
 A [backup](../../setup/backup/) carries your saved loops to another pedal.
 
 Loops are standard WAV files (32-bit float, stereo), with a small file next to each for its name,
-bars, tempo and time signature. To get the WAV files out, or to bring your own, use the `loops`
+bars, tempo, time signature and tracks. A loop of several tracks is saved as one WAV of all the
+tracks mixed, ready to use elsewhere, and a folder next to it with one WAV per track
+(`1.wav`, `2.wav`…), which Load reads back. To get the WAV files out, or to bring your own, use the `loops`
 folder of the data directory over [SSH](../../help/ssh/#files): `/data/pedalboard/loops` on the
 pedalboard, `~/.local/share/pedalboard/loops` with the desktop app on Linux. A WAV file copied
 there is listed too, as a loop of free length.
@@ -165,3 +194,7 @@ Overdub, Play, Stop, Undo, Redo, Clear, Loop ×2, ½ Speed and Loops, then the t
 signature, the length, Count-in, Quantize, First note, Click, the click level and the volume. Press to trigger a button. On a
 value, press, turn to change it (the volume by 5 % per click), then press to keep it or hold to
 go back.
+
+The tracks have their own CCs: CC76 selects a track (0–3 for tracks 1 to 4, 4 next, 5 previous)
+and CC77 mutes the selected one (0–63 plays, 64–127 muted). On the encoder, **Track** comes after
+the click level, just before the volume of the selected track.
