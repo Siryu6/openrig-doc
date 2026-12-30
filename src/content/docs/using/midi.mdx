@@ -37,6 +37,8 @@ HeadRush, a Quad Cortex, a Boss) works as is.
 | CC70 | Metronome: 0–63 off, 64–127 on |
 | CC71 | Live mode: 0 Stomp, 2 Setlist, 3 Scenes, 4 next, 5 previous |
 | CC72 | Preset: 0–63 previous, 64–127 next |
+| CC73 | Looper: redo |
+| CC75 | Looper: First note, 0–63 off, 64–127 on |
 
 Loading the preset already playing does nothing, so a controller that sends its PC again does
 not cut the tails.
@@ -77,7 +79,8 @@ closing a volume. **Clear** forgets the controller of the touched control. Assig
 with the preset.
 
 By convention, use CC1 to CC3 for expression pedals and CC11 for a volume pedal. CC0, CC32,
-CC49–72 and CC120–127 are taken by the map above and cannot be learned.
+CC49–73, CC75 and CC120–127 are taken by the map above and cannot be learned. If a preset of yours
+had CC73 or CC75 learned on a block, the looper now takes those messages: learn another CC.
 
 ### Heel and toe
 

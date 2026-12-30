@@ -63,7 +63,8 @@ main mix only, not on the [sends](../../setup/routing/#send-and-return-blocks).
 | **Record** | Starts recording; pressing **Play** ends the loop and plays it (with a fixed **Length**, the loop ends by itself) |
 | **Overdub** | Records a new layer over the loop |
 | **Play** / **Stop** | Plays or stops the loop |
-| **Undo** | Removes the last layer |
+| **Undo** | Takes the last layer off. Press again to go further back |
+| **Redo** | Puts back the last layer you undid. It works until you start a new overdub, record a new loop, clear or load one |
 | **Clear** | Erases the loop |
 | **Loop ×2** | Doubles the loop: it plays twice, and later overdubs span the whole longer loop. Press again for ×4, as long as it fits in 30 seconds |
 | **½ Speed** | Plays the loop at half speed, an octave down. Press again for full speed |
@@ -110,12 +111,18 @@ The bottom rows set the looper's tempo and time signature:
 - **Quantize**: ending the loop carries on to the end of the bar, so the loop is a whole
   number of bars. Ending it just after a bar line (within an eighth of a beat, 100 ms at most)
   ends it on that bar line instead. Overdubs keep the loop's length.
+- **First note**: **Record** waits for you to play instead of starting at once. The page shows
+  **WAITING FOR A NOTE**, and the recording starts on the first note (a little before it, so
+  the attack is kept). Handy when your hands are on the guitar: press Record, then play when
+  you are ready. It goes before **Count-in**, a **Length** counts from the note, and any
+  transport button while waiting cancels it. A very noisy signal (high gain with no gate) can
+  start it on its own: put a gate in the chain, or leave First note off.
 - **Click**: a metronome while recording, playing and overdubbing, the first beat of each bar
   accented. With the click on, the loop is always a whole number of bars.
 - **Click** *n* **%**: the volume of the click (and of the count-in), by 10 %. It is heard on
   the main mix and never recorded.
 
-These settings, the length included, are kept with the session.
+These settings, the length and First note included, are kept with the session.
 
 ### Half speed
 
@@ -148,11 +155,12 @@ there is listed too, as a loop of free length.
 
 ### MIDI and encoder
 
-The looper can be driven over MIDI: CC60 to CC63 for the transport and undo, CC66 for half speed
-(0–63 full speed, 64–127 half speed). See [MIDI](../midi/).
+The looper can be driven over MIDI: CC60 to CC63 for the transport and undo, CC73 for redo, CC66
+for half speed (0–63 full speed, 64–127 half speed) and CC75 for First note (0–63 off, 64–127 on).
+See [MIDI](../midi/).
 
 With a [rotary encoder](../encoder/), turn to go through Record,
-Overdub, Play, Stop, Undo, Clear, Loop ×2, ½ Speed and Loops, then the tempo, TAP, the time signature,
-the length, Count-in, Quantize, Click, the click level and the volume. Press to trigger a button. On a
+Overdub, Play, Stop, Undo, Redo, Clear, Loop ×2, ½ Speed and Loops, then the tempo, TAP, the time
+signature, the length, Count-in, Quantize, First note, Click, the click level and the volume. Press to trigger a button. On a
 value, press, turn to change it (the volume by 5 % per click), then press to keep it or hold to
 go back.
