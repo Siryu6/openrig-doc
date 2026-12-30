@@ -100,7 +100,8 @@ Record, Overdub, Play, Stop, Undo, Redo, Clear, Loop ×2 and the slider act on t
   of the loop it is in, the rest left silent. End it just after the line and it ends on that line.
   With a **Length** in bars, it counts the bars, then goes on the same way.
 - **Play** on a stopped track waits for the start of the next loop, so it comes in on the beat.
-  The track shows **CUED** meanwhile. With nothing else playing, it starts at once.
+  The track shows **CUED** meanwhile. With nothing else playing, it starts at once. **Overdub**
+  on a stopped track waits the same way; **Undo** then cancels only that overdub.
 - **Play** pressed again on a playing track starts all the others; **Stop** pressed again on a
   stopped track stops them all.
 - **One track records at a time.** Recording or overdubbing on another track ends the overdub
@@ -126,8 +127,8 @@ The bottom rows set the looper's tempo and time signature:
   and the loop plays at once. The bars count from the first recorded beat: with **Count-in**,
   from the downbeat after the count-in. The page shows **RECORDING TO BAR 4** and the bar out of
   the length (**2 / 4**). Pressing **Stop** or **Overdub** before the end chooses what happens at
-  the end: the loop stops, or an overdub starts. **Record** starts over. A loop must fit in 30
-  seconds, so lengths too long at the tempo and time signature cannot be picked. If you then slow
+  the end: the loop stops, or an overdub starts. **Record** starts over. A loop must fit in 3
+  minutes (90 seconds at 96 kHz), so lengths too long at the tempo and time signature cannot be picked. If you then slow
   the tempo down so far that the length no longer fits, the loop gets the longest length that
   still fits (free when not even one bar fits). Your choice comes back when it fits again.
 - **Count-in**: **Record** first plays one bar of clicks, the downbeat higher, and recording
