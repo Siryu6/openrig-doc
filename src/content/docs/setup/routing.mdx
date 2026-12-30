@@ -169,6 +169,39 @@ Switching the split to B, from a scene, a footswitch or MIDI, plays the bass thr
 and the blocks after the split. The branch that is not selected is not processed and costs
 nothing.
 
+### Two players on one board
+
+Each branch of a split can take its own input instead of the signal that reaches the split. Two
+guitarists can then share one OpenRig, each with their own sound and their own output:
+
+1. Plug the first guitar into input 1 and the second into input 2.
+2. Add a [Left / right](../../using/rack/#splits) split at the start of the chain. Put the first
+   player's blocks on the top branch and the second player's blocks on the bottom one.
+3. Select the split and tap the plug button in its panel. The **Input** sheet has one setting
+   per branch: leave the top one on **Chain** and set the bottom one to **In 2**. The rack
+   shows an **IN 2** tag on the bottom branch.
+4. On the **Routing & EQ** page, give each player an output: a stereo pair on the main mix
+   already plays the top branch on its left output and the bottom branch on its right one. With
+   single outputs, set both to **Main mix**, the first one to **L** and the second one to **R**.
+
+A branch fed by an input starts from that input alone: the blocks before the split are not heard
+on it, and their latency does not delay it. Blocks placed after the split play both players.
+
+The same setting works on the other splits. On a **Parallel mix** split both inputs are mixed
+into one sound; on an **A/B switch** split only the selected branch's input is heard, so a
+footswitch can hand the board from one player to the other.
+
+Good to know:
+
+- The input can be changed while playing: the branch fades out, switches and fades back in,
+  without a click.
+- The tuner, the scenes and the footswitches are shared by both players. Tuning mutes both
+  branches.
+- A preset that uses an input the interface does not have keeps its setting: that branch plays
+  silence, its tag in the rack turns to the warning colour and the **Input** sheet says
+  **Not found**, until an interface with that input is back.
+- A bypassed split ignores the inputs of its branches: the chain signal goes straight through.
+
 ### A reverb on its own output
 
 Put the reverb alone in one branch of a [Parallel mix](../../using/rack/#splits) split, turn its
