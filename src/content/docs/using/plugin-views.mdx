@@ -27,6 +27,9 @@ view the same way. A plugin OpenRig cannot read with confidence keeps its knobs 
 In every view, the sound going **in** is grey and the sound coming **out** is in the block's colour.
 The sound is measured only for the block shown, and only while its editor is open.
 
+**Double-tap** a point to put what it drags back to its default. On an EQ whose bands have a
+switch, a double tap switches the band off or on instead: see [EQ](#eq).
+
 ## EQ
 
 - The curve is the EQ's response, from 20 Hz to 20 kHz and ±24 dB.
@@ -34,8 +37,10 @@ The sound is measured only for the block shown, and only while its editor is ope
   **N** for a notch, **BP** for a band-pass, and numbers for the peaks.
 - **Drag** a point to set its frequency and gain. A cut has no gain: it moves across only.
   On a graphic EQ the frequencies are fixed: the points move up and down only.
-- **Double-tap** a point to switch its band off or on. A band that is off is drawn hollow;
-  dragging it switches it on.
+- **Double-tap** a point to put its frequency and gain back to their defaults. Its bandwidth (Q)
+  stays as it is: double-tap the bandwidth knob to reset that. When the EQ has a
+  switch for each band, a double tap switches the band off or on instead. A band that is off is
+  drawn hollow; dragging it switches it on.
 - Behind the curve, the spectrum in and out. It is tilted by 4.5 dB per octave, so a guitar or
   pink noise reads roughly flat and a boost or cut shows plainly.
 
